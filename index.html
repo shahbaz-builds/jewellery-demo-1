@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shree Alankar Jewellers | BIS Hallmarked Gold, Diamond & Silver Showroom</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Royal Heritage Jewellery Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FDFBF7',
+            cream: '#F6F1E7',
+            maroon: '#4A0E17',
+            maroonDeep: '#2D070D',
+            gold: '#B68A3E',
+            goldLight: '#E7D4AD',
+            ink: '#1E1A18',
+            muted: '#6B625C',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root { --ease-lux: cubic-bezier(0.22, 1, 0.36, 1); }
+    body { background-color: #FDFBF7; color: #1E1A18; overflow-x: hidden; }
+
+    .lux-card {
+      background: #FFFFFF;
+      border: 1px solid rgba(182, 138, 62, 0.22);
+      transition: transform 0.32s var(--ease-lux), box-shadow 0.32s var(--ease-lux), border-color 0.3s ease;
+    }
+    .lux-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(182, 138, 62, 0.55);
+      box-shadow: 0 20px 42px -18px rgba(74, 14, 23, 0.16);
+    }
+
+    @keyframes priceFlash {
+      0% { background-color: rgba(182, 138, 62, 0.32); }
+      100% { background-color: transparent; }
+    }
+    .price-updated {
+      animation: priceFlash 1.1s ease-out;
+      border-radius: 6px;
+    }
+
+    .drawer-closed { opacity: 0; pointer-events: none; transform: translateX(100%); transition: all 0.3s var(--ease-lux); }
+    .drawer-open { opacity: 1; pointer-events: auto; transform: translateX(0); transition: all 0.3s var(--ease-lux); }
+
+    .chat-closed { opacity: 0; transform: translateY(14px) scale(0.95); visibility: hidden; pointer-events: none; transition: all 0.26s var(--ease-lux); }
+    .chat-open { opacity: 1; transform: translateY(0) scale(1); visibility: visible; pointer-events: auto; transition: all 0.26s var(--ease-lux); }
+  </style>
+</head>
+<body class="font-sans antialiased pb-24 md:pb-0 selection:bg-maroon selection:text-ivory">
+
+  <!-- 1. LIVE DAILY GOLD & SILVER RATE TICKER BAR -->
+  <div class="bg-maroonDeep text-ivory text-[11px] sm:text-xs py-2.5 px-4 sm:px-8 border-b border-gold/25">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-1">
+        <span class="inline-flex items-center gap-1.5 font-semibold text-goldLight">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          Today's Live Rate:
+        </span>
+        <span>24K Gold (10g): <strong id="topRate24" class="text-white">₹79,800</strong></span>
+        <span>22K Gold (10g): <strong id="topRate22" class="text-goldLight">₹73,200</strong></span>
+        <span class="hidden sm:inline">Silver (1kg): <strong id="topRateSilver" class="text-white">₹92,000</strong></span>
+      </div>
+
+      <!-- OWNER LIVE DEMO BUTTON (Click this in front of Uncle!) -->
+      <button type="button" onclick="openRateModal()"
+        class="bg-gold/20 hover:bg-gold text-goldLight hover:text-maroonDeep border border-gold/50 text-[11px] font-bold px-3 py-1 rounded-full transition">
+        ⚙ Update Today's Rate (Owner Demo)
+      </button>
+    </div>
+  </div>
+
+  <!-- 2. ROYAL SHOWROOM NAVBAR -->
+  <header class="sticky top-0 z-40 bg-ivory/95 backdrop-blur-md border-b border-gold/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 py-3.5 flex items-center justify-between gap-3">
+      <a href="#" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-maroon text-goldLight border border-gold/50 flex items-center justify-center font-serif font-bold text-xl">
+          SA
+        </div>
+        <div class="leading-tight">
+          <p class="font-serif font-bold text-xl sm:text-2xl text-maroon tracking-tight">Shree Alankar</p>
+          <p class="text-[9px] font-bold uppercase tracking-[0.26em] text-gold">BIS 916 Hallmarked Jewellers</p>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 text-xs font-semibold uppercase tracking-[0.14em] text-muted">
+        <a href="#catalogue" class="hover:text-maroon transition">Collections</a>
+        <a href="#promise" class="hover:text-maroon transition">Purity Promise</a>
+        <a href="#location" class="hover:text-maroon transition">Visit Showroom</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <button type="button" onclick="toggleBag()"
+          class="relative flex items-center gap-2 bg-cream hover:bg-goldLight/40 border border-gold/30 text-maroon text-xs font-bold px-4 py-2.5 rounded-full transition">
+          <span>Bag</span>
+          <span id="bagCount" class="w-5 h-5 rounded-full bg-maroon text-ivory text-[10px] flex items-center justify-center">0</span>
+        </button>
+        <a href="#catalogue" class="hidden sm:inline-block bg-maroon hover:bg-maroonDeep text-ivory text-xs font-bold px-5 py-2.5 rounded-full transition">
+          Explore Designs
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 3. HERITAGE LUXURY HERO -->
+  <section class="px-4 sm:px-8 pt-10 pb-14 md:pt-16 md:pb-20 max-w-7xl mx-auto">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-6">
+        <div class="inline-flex items-center gap-2 bg-cream border border-gold/30 px-4 py-1.5 rounded-full">
+          <span class="text-gold text-xs">✦</span>
+          <span class="text-[11px] font-bold uppercase tracking-[0.16em] text-maroon">100% BIS HUID Hallmarked • Motihari</span>
+        </div>
+
+        <h1 class="font-serif font-bold text-4xl sm:text-6xl text-maroon mt-5 leading-[1.06] tracking-tight">
+          Timeless Gold & Bridal Jewellery, <span class="italic text-gold">Transparent Live Rates.</span>
+        </h1>
+
+        <p class="text-muted mt-5 text-sm sm:text-base leading-relaxed max-w-xl">
+          Browse our latest 22K gold bridal sets, everyday rings, bangles, and certified silver articles with real-time daily bullion pricing. Order directly on WhatsApp or book a live video call from home.
+        </p>
+
+        <div class="mt-8 flex flex-col sm:flex-row gap-3">
+          <a href="#catalogue" class="text-center bg-maroon hover:bg-maroonDeep text-ivory font-semibold px-7 py-3.5 rounded-full text-sm shadow-md transition">
+            Browse Live Catalogue →
+          </a>
+          <button type="button" onclick="openRateModal()" class="text-center bg-cream hover:bg-goldLight/40 border border-gold/40 text-maroon font-semibold px-7 py-3.5 rounded-full text-sm transition">
+            Check / Test Auto-Rate System
+          </button>
+        </div>
+
+        <!-- Trust Strip -->
+        <div class="mt-10 pt-7 border-t border-gold/25 grid grid-cols-3 gap-4 max-w-md">
+          <div>
+            <p class="font-serif font-bold text-2xl sm:text-3xl text-maroon">100%</p>
+            <p class="text-[11px] text-muted mt-0.5">BIS 916 HUID Purity</p>
+          </div>
+          <div class="border-l border-gold/25 pl-4">
+            <p class="font-serif font-bold text-2xl sm:text-3xl text-maroon">0% Cut</p>
+            <p class="text-[11px] text-muted mt-0.5">Old Gold Exchange</p>
+          </div>
+          <div class="border-l border-gold/25 pl-4">
+            <p class="font-serif font-bold text-2xl sm:text-3xl text-maroon">Live</p>
+            <p class="text-[11px] text-muted mt-0.5">Auto Daily Rate</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Showroom Showcase Card -->
+      <div class="lg:col-span-6">
+        <div class="rounded-[28px] overflow-hidden border border-gold/30 bg-white shadow-xl">
+          <div class="relative h-[320px] sm:h-[420px] bg-maroonDeep">
+            <img
+              src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=1000&q=85"
+              alt="Royal Gold Bridal Jewellery Showcase"
+              onerror="this.style.opacity='0.2'"
+              class="w-full h-full object-cover"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-maroonDeep/85 via-transparent to-transparent"></div>
+            <div class="absolute bottom-5 inset-x-5 text-ivory flex items-end justify-between gap-3">
+              <div>
+                <p class="text-[10px] font-bold uppercase tracking-[0.22em] text-goldLight">Wedding Season 2026</p>
+                <p class="font-serif font-bold text-2xl sm:text-3xl mt-0.5">Heritage Bridal Collection</p>
+              </div>
+              <a href="#catalogue" class="shrink-0 bg-gold text-maroonDeep font-bold text-xs px-4 py-2 rounded-full hover:bg-ivory transition">
+                View All →
+              </a>
+            </div>
+          </div>
+
+          <div class="p-4 sm:p-5 bg-cream/70 flex flex-wrap items-center justify-between gap-3 text-xs">
+            <p class="text-maroon font-semibold">Want to see any design live before visiting?</p>
+            <button type="button" onclick="bookVideoCall()" class="font-bold text-maroon underline hover:text-gold">
+              Book Free WhatsApp Video Call →
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. INTERACTIVE AUTO-PRICED JEWELLERY CATALOGUE -->
+  <section id="catalogue" class="px-4 sm:px-8 py-14 max-w-7xl mx-auto">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-5">
+      <div>
+        <p class="text-xs font-bold uppercase tracking-[0.22em] text-gold">Live Daily Pricing</p>
+        <h2 class="font-serif font-bold text-3xl sm:text-5xl text-maroon mt-1">Featured Showroom Designs</h2>
+        <p class="text-xs sm:text-sm text-muted mt-1.5">All prices auto-calculate using today's gold/silver rate + making charges + 3% GST.</p>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div class="flex flex-wrap gap-2">
+        <button type="button" onclick="filterProducts('all', this)" class="cat-btn bg-maroon text-ivory text-xs font-bold px-4 py-2 rounded-full transition">All</button>
+        <button type="button" onclick="filterProducts('necklace', this)" class="cat-btn bg-white border border-gold/30 text-maroon hover:border-maroon text-xs font-semibold px-4 py-2 rounded-full transition">Bridal & Necklaces</button>
+        <button type="button" onclick="filterProducts('bangles', this)" class="cat-btn bg-white border border-gold/30 text-maroon hover:border-maroon text-xs font-semibold px-4 py-2 rounded-full transition">Bangles & Rings</button>
+        <button type="button" onclick="filterProducts('earrings', this)" class="cat-btn bg-white border border-gold/30 text-maroon hover:border-maroon text-xs font-semibold px-4 py-2 rounded-full transition">Earrings</button>
+        <button type="button" onclick="filterProducts('silver', this)" class="cat-btn bg-white border border-gold/30 text-maroon hover:border-maroon text-xs font-semibold px-4 py-2 rounded-full transition">Silver</button>
+      </div>
+    </div>
+
+    <!-- Product Grid (Rendered Dynamically from Live Rates) -->
+    <div id="productGrid" class="mt-9 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </section>
+
+  <!-- 5. WHY FAMILIES TRUST US (PURITY & EXCHANGE PROMISE) -->
+  <section id="promise" class="px-4 sm:px-8 py-14 bg-maroon text-ivory">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center max-w-xl mx-auto">
+        <p class="text-xs font-bold uppercase tracking-[0.24em] text-goldLight">The Showroom Guarantee</p>
+        <h2 class="font-serif font-bold text-3xl sm:text-5xl mt-1.5">Pure Trust, Zero Hidden Costs</h2>
+      </div>
+
+      <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="bg-white/5 border border-gold/25 rounded-2xl p-6">
+          <p class="text-goldLight font-serif text-3xl font-bold">01</p>
+          <h3 class="font-serif text-2xl font-bold mt-2">BIS HUID Hallmarked</h3>
+          <p class="text-xs text-ivory/75 mt-2 leading-relaxed">Every gold ornament carries a 6-digit government HUID code verifiable on the BIS Care app.</p>
+        </div>
+        <div class="bg-white/5 border border-gold/25 rounded-2xl p-6">
+          <p class="text-goldLight font-serif text-3xl font-bold">02</p>
+          <h3 class="font-serif text-2xl font-bold mt-2">100% Gold Exchange</h3>
+          <p class="text-xs text-ivory/75 mt-2 leading-relaxed">Bring your old gold jewellery from anywhere and get transparent Karatmeter purity testing in front of you.</p>
+        </div>
+        <div class="bg-white/5 border border-gold/25 rounded-2xl p-6">
+          <p class="text-goldLight font-serif text-3xl font-bold">03</p>
+          <h3 class="font-serif text-2xl font-bold mt-2">Custom Bridal Orders</h3>
+          <p class="text-xs text-ivory/75 mt-2 leading-relaxed">Share any design photo on WhatsApp and get it custom-crafted in your exact weight and budget.</p>
+        </div>
+        <div class="bg-white/5 border border-gold/25 rounded-2xl p-6">
+          <p class="text-goldLight font-serif text-3xl font-bold">04</p>
+          <h3 class="font-serif text-2xl font-bold mt-2">Direct WhatsApp Order</h3>
+          <p class="text-xs text-ivory/75 mt-2 leading-relaxed">Lock today's gold rate directly with our showroom desk — zero middleman, zero extra online fees.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. SHOWROOM LOCATION & INTERACTIVE GOOGLE MAP -->
+  <section id="location" class="px-4 sm:px-8 py-16 max-w-7xl mx-auto">
+    <div class="lux-card rounded-[30px] overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+      <!-- Left Showroom Details -->
+      <div class="lg:col-span-5 bg-cream p-7 sm:p-10 flex flex-col justify-between">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-[0.22em] text-gold">Visit Our Showroom</p>
+          <h2 class="font-serif font-bold text-3xl sm:text-4xl text-maroon mt-1.5">Find Us In Motihari</h2>
+          <p class="text-sm text-muted mt-2.5 leading-relaxed">
+            Experience our complete bridal and everyday gold collection in person, or check purity live on our showroom Karatmeter.
+          </p>
+
+          <div class="mt-7 space-y-4 text-sm">
+            <div class="pb-3.5 border-b border-gold/25">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-gold">Showroom Address</p>
+              <p class="font-semibold text-maroon mt-1">Main Road, Meena Bazar, Motihari, Bihar 845401</p>
+            </div>
+            <div class="pb-3.5 border-b border-gold/25">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-gold">Opening Hours</p>
+              <p class="font-semibold text-maroon mt-1">Tue – Sun: 10:30 AM – 8:30 PM (Monday Closed)</p>
+            </div>
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-wider text-gold">Direct Showroom Desk</p>
+              <p class="font-semibold text-maroon mt-1">+91 77818 97778</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-7 flex flex-col sm:flex-row gap-2.5">
+          <a href="https://maps.google.com/?q=Meena+Bazar+Motihari+Bihar" target="_blank"
+            class="flex-1 text-center bg-maroon hover:bg-maroonDeep text-ivory font-bold text-xs py-3.5 rounded-full transition">
+            Open Google Maps →
+          </a>
+          <button type="button" onclick="bookVideoCall()"
+            class="flex-1 text-center bg-white border border-maroon text-maroon hover:bg-maroon hover:text-ivory font-bold text-xs py-3.5 rounded-full transition">
+            Book Video Call
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Live Embedded Google Map -->
+      <div class="lg:col-span-7 min-h-[340px] bg-cream">
+        <iframe
+          title="Showroom Google Map Location"
+          src="https://maps.google.com/maps?q=Motihari,%20Bihar&t=&z=14&ie=UTF8&iwloc=&output=embed"
+          class="w-full h-full min-h-[340px] border-0"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-maroonDeep text-ivory/75 text-center py-9 px-5 text-xs">
+    <p class="font-serif text-2xl font-bold text-goldLight">Shree Alankar Jewellers</p>
+    <p class="mt-1">100% BIS 916 HUID Hallmarked Gold • Diamond • Silver</p>
+    <p class="mt-2.5 text-ivory/45">Custom Interactive Showroom Demo Crafted by Grooty Studio.</p>
+  </footer>
+
+  <!-- MOBILE STICKY CALL / ORDER BAR -->
+  <div class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-ivory/95 backdrop-blur border-t border-gold/25 px-4 py-3 flex gap-2.5 shadow-lg">
+    <a href="tel:+917781897778" class="flex-1 text-center border border-maroon text-maroon font-bold text-xs py-3 rounded-full">
+      Call Showroom
+    </a>
+    <button type="button" onclick="toggleBag()" class="flex-1 text-center bg-maroon text-ivory font-bold text-xs py-3 rounded-full">
+      View Order Bag (<span id="mobileBagCount">0</span>)
+    </button>
+  </div>
+
+  <!-- MODAL 1: OWNER DEMO — UPDATE TODAY'S GOLD/SILVER RATE -->
+  <div id="rateModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-ivory border border-gold/40 rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-widest text-gold">Live Admin Demo</span>
+          <h3 class="font-serif font-bold text-2xl text-maroon">Update Today's Bullion Rate</h3>
+        </div>
+        <button type="button" onclick="closeRateModal()" class="w-8 h-8 rounded-full bg-cream text-maroon font-bold text-sm">✕</button>
+      </div>
+      <p class="text-xs text-muted mt-1.5">Rate change karke "Apply" dabaiye — poore website ke sabhi designs ka price turant auto-recalculate ho jaayega!</p>
+
+      <form id="rateForm" class="mt-5 space-y-3.5">
+        <div>
+          <label class="block text-xs font-bold text-maroon mb-1">24K Gold Rate (per 10 grams ₹)</label>
+          <input id="input24k" type="number" value="79800" required class="w-full px-4 py-2.5 rounded-xl bg-white border border-gold/40 text-sm font-bold text-maroon outline-none focus:border-maroon" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-maroon mb-1">22K Hallmarked Gold Rate (per 10 grams ₹)</label>
+          <input id="input22k" type="number" value="73200" required class="w-full px-4 py-2.5 rounded-xl bg-white border border-gold/40 text-sm font-bold text-maroon outline-none focus:border-maroon" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-maroon mb-1">Silver Rate (per 1 kg ₹)</label>
+          <input id="inputSilver" type="number" value="92000" required class="w-full px-4 py-2.5 rounded-xl bg-white border border-gold/40 text-sm font-bold text-maroon outline-none focus:border-maroon" />
+        </div>
+        <button type="submit" class="w-full bg-maroon hover:bg-maroonDeep text-ivory font-bold text-sm py-3.5 rounded-full shadow-md transition">
+          Update Live Website Prices ✨
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 2: TRANSPARENT PRICE BREAKUP POPUP -->
+  <div id="breakupModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-ivory border border-gold/40 rounded-3xl max-w-md w-full p-6 shadow-2xl">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span id="bkCode" class="text-[10px] font-bold uppercase tracking-widest text-gold"></span>
+          <h3 id="bkName" class="font-serif font-bold text-2xl text-maroon"></h3>
+        </div>
+        <button type="button" onclick="closeBreakup()" class="w-8 h-8 rounded-full bg-cream text-maroon font-bold text-sm">✕</button>
+      </div>
+      <div id="bkDetails" class="mt-4 bg-white border border-gold/25 rounded-2xl p-4 space-y-2.5 text-xs"></div>
+      <p class="text-[11px] text-muted mt-3">*Final bill amount calculated on exact showroom digital scale weight & day's bullion rate.</p>
+      <div class="mt-5 flex gap-2.5">
+        <button id="bkOrderBtn" type="button" class="flex-1 bg-maroon hover:bg-maroonDeep text-ivory font-bold text-xs py-3.5 rounded-full transition">
+          Order on WhatsApp →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE-OUT WHATSAPP ORDER BAG -->
+  <div id="bagDrawer" class="drawer-closed fixed inset-0 z-50 flex justify-end bg-black/50">
+    <div class="w-full max-w-md bg-ivory h-full flex flex-col justify-between shadow-2xl">
+      <div class="p-5 bg-maroon text-ivory flex items-center justify-between">
+        <div>
+          <h3 class="font-serif text-2xl font-bold">Your Jewellery Bag</h3>
+          <p class="text-[11px] text-goldLight">Zero-Commission Direct Showroom Order</p>
+        </div>
+        <button type="button" onclick="toggleBag()" class="w-8 h-8 rounded-full bg-white/15 text-white text-sm font-bold">✕</button>
+      </div>
+
+      <div id="bagItems" class="flex-1 p-5 overflow-y-auto space-y-3"></div>
+
+      <div class="p-5 bg-white border-t border-gold/25 space-y-3">
+        <div class="flex items-center justify-between text-sm">
+          <span class="text-muted font-medium">Estimated Total (incl. 3% GST)</span>
+          <span id="bagTotal" class="font-serif font-bold text-2xl text-maroon">₹0</span>
+        </div>
+        <input id="custName" type="text" placeholder="Your Name (optional)"
+          class="w-full px-4 py-2.5 rounded-xl bg-cream border border-gold/30 text-xs text-maroon outline-none focus:border-maroon" />
+        <button type="button" onclick="checkoutBagWhatsApp()"
+          class="w-full bg-maroon hover:bg-maroonDeep text-ivory font-bold text-sm py-3.5 rounded-full transition">
+          Confirm Order / Lock Rate on WhatsApp →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. LIVE-RATE-SYNCED AI JEWELLERY ASSISTANT -->
+  <div class="fixed bottom-20 md:bottom-6 right-4 sm:right-6 z-40">
+    <div id="jewelAiBox" class="chat-closed mb-3 w-[315px] sm:w-[365px] bg-white border border-gold/40 rounded-3xl shadow-2xl overflow-hidden">
+      <div class="bg-maroon text-ivory px-4 py-3.5 flex items-center justify-between">
+        <div>
+          <p class="text-sm font-bold flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            Showroom AI Concierge
+          </p>
+          <p class="text-[11px] text-goldLight">Live Gold Rate, Purity & Bridal Help</p>
+        </div>
+        <button type="button" onclick="toggleAiChat()" class="text-goldLight hover:text-white text-base">✕</button>
+      </div>
+
+      <div id="aiMessages" class="p-4 h-60 overflow-y-auto space-y-2.5 text-xs bg-ivory">
+        <div class="bg-white border border-gold/25 text-ink p-3 rounded-2xl rounded-tl-none leading-relaxed">
+          Namaste! Main Shree Alankar Jewellers ki 24/7 AI Assistant hoon. Aaj ka sona-chandi bhaav, bridal designs, HUID purity ya old gold exchange ke baare mein kuch bhi poochiye!
+        </div>
+      </div>
+
+      <div class="px-3 py-2 bg-cream border-t border-gold/20 flex gap-1.5 overflow-x-auto">
+        <button type="button" onclick="askJewelAi('Aaj 22K gold aur silver ka rate kya hai?')" class="whitespace-nowrap text-[11px] bg-white border border-gold/35 text-maroon font-semibold px-3 py-1 rounded-full">Today's Rate?</button>
+        <button type="button" onclick="askJewelAi('Purana sona exchange hota hai kya?')" class="whitespace-nowrap text-[11px] bg-white border border-gold/35 text-maroon font-semibold px-3 py-1 rounded-full">Old Gold Exchange?</button>
+        <button type="button" onclick="askJewelAi('Showroom timing aur location kya hai?')" class="whitespace-nowrap text-[11px] bg-white border border-gold/35 text-maroon font-semibold px-3 py-1 rounded-full">Location?</button>
+      </div>
+
+      <form id="aiForm" class="p-2.5 bg-white border-t border-gold/20 flex gap-2">
+        <input id="aiInput" type="text" placeholder="Ask about gold rate, bridal sets..."
+          class="flex-1 bg-cream rounded-full px-3.5 py-2 text-xs text-ink outline-none focus:ring-1 focus:ring-maroon" />
+        <button type="submit" class="bg-maroon text-ivory font-bold text-xs px-4 py-2 rounded-full">Send</button>
+      </form>
+    </div>
+
+    <button type="button" onclick="toggleAiChat()"
+      class="ml-auto flex items-center gap-2 bg-maroon hover:bg-maroonDeep text-ivory font-bold text-xs sm:text-sm px-5 py-3.5 rounded-full shadow-xl border border-gold/50 transition">
+      <span class="text-goldLight">✦</span> Ask AI Assistant
+    </button>
+  </div>
+
+  <!-- JAVASCRIPT ENGINE (LIVE AUTO-RATE + CART + AI) -->
+  <script>
+    const shopPhone = "917781897778"; // Client ka WhatsApp number deal final hone par yahan dalega
+
+    // Live Bullion Rates (In Final Production: Auto-fetched from Uncle's Google Sheet!)
+    let liveRates = {
+      gold24_10g: 79800,
+      gold22_10g: 73200,
+      silver_1kg: 92000
+    };
+
+    const products = [
+      {
+        id: "SA-101",
+        name: "Maharani Bridal Kundan Haar",
+        category: "necklace",
+        metal: "gold22",
+        purity: "22K (916 HUID)",
+        weightGrams: 34.5,
+        makingPct: 12,
+        img: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=700&q=80",
+        desc: "Handcrafted traditional bridal necklace with matching jhumka earrings."
+      },
+      {
+        id: "SA-102",
+        name: "Royal Antique Gold Choker",
+        category: "necklace",
+        metal: "gold22",
+        purity: "22K (916 HUID)",
+        weightGrams: 22.0,
+        makingPct: 11,
+        img: "https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?auto=format&fit=crop&w=700&q=80",
+        desc: "Temple-inspired gold choker with intricate filigree detailing for weddings."
+      },
+      {
+        id: "SA-103",
+        name: "Heritage Nakshi Gold Kangan (Pair)",
+        category: "bangles",
+        metal: "gold22",
+        purity: "22K (916 HUID)",
+        weightGrams: 26.4,
+        makingPct: 10,
+        img: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=700&q=80",
+        desc: "Classic pair of 22K gold bridal bangles with screw-lock comfort fit."
+      },
+      {
+        id: "SA-104",
+        name: "Solitaire Filigree Gold Ring",
+        category: "bangles",
+        metal: "gold22",
+        purity: "22K (916 HUID)",
+        weightGrams: 4.8,
+        makingPct: 10,
+        img: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=700&q=80",
+        desc: "Elegant lightweight ring ideal for daily wear, engagements & gifting."
+      },
+      {
+        id: "SA-105",
+        name: "Chandbali Festive Gold Jhumkas",
+        category: "earrings",
+        metal: "gold22",
+        purity: "22K (916 HUID)",
+        weightGrams: 11.2,
+        makingPct: 11,
+        img: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=700&q=80",
+        desc: "Delicate bell-drop gold jhumkas crafted for wedding and festive grace."
+      },
+      {
+        id: "SA-106",
+        name: "Pure 999 Silver Payal & Pooja Thali",
+        category: "silver",
+        metal: "silver",
+        purity: "999 Fine Silver",
+        weightGrams: 150,
+        makingPct: 8,
+        img: "https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=700&q=80",
+        desc: "Hallmarked pure silver bridal anklets & auspicious gifting articles."
+      }
+    ];
+
+    let activeCategory = "all";
+    let bag = [];
+
+    function calcProductPrice(p) {
+      const ratePerGram = p.metal === "gold22"
+        ? liveRates.gold22_10g / 10
+        : liveRates.silver_1kg / 1000;
+      const metalValue = Math.round(ratePerGram * p.weightGrams);
+      const makingCharge = Math.round(metalValue * (p.makingPct / 100));
+      const subTotal = metalValue + makingCharge;
+      const gst = Math.round(subTotal * 0.03);
+      const total = subTotal + gst;
+      return { ratePerGram: Math.round(ratePerGram), metalValue, makingCharge, gst, total };
+    }
+
+    function fmtINR(num) {
+      return "₹" + num.toLocaleString("en-IN");
+    }
+
+    function renderProducts(flash = false) {
+      const grid = document.getElementById("productGrid");
+      const list = activeCategory === "all" ? products : products.filter(p => p.category === activeCategory);
+
+      grid.innerHTML = list.map(p => {
+        const calc = calcProductPrice(p);
+        return `
+          <div class="lux-card rounded-3xl overflow-hidden flex flex-col justify-between">
+            <div>
+              <div class="relative h-60 bg-cream overflow-hidden">
+                <img src="${p.img}" alt="${p.name}" loading="lazy"
+                  onerror="this.style.display='none'"
+                  class="w-full h-full object-cover hover:scale-105 transition duration-500" />
+                <span class="absolute top-3 left-3 bg-maroon/90 text-goldLight text-[10px] font-bold px-3 py-1 rounded-full">${p.purity}</span>
+                <span class="absolute top-3 right-3 bg-white/90 text-maroon text-[10px] font-bold px-2.5 py-1 rounded-full">${p.weightGrams} g</span>
+              </div>
+
+              <div class="p-5">
+                <p class="text-[10px] font-bold uppercase tracking-widest text-gold">${p.id}</p>
+                <h3 class="font-serif font-bold text-2xl text-maroon mt-0.5 leading-snug">${p.name}</h3>
+                <p class="text-xs text-muted mt-1.5 leading-relaxed">${p.desc}</p>
+
+                <div class="mt-4 pt-3.5 border-t border-gold/20 flex items-end justify-between">
+                  <div class="${flash ? 'price-updated px-1 -mx-1' : ''}">
+                    <p class="text-[10px] text-muted">Est. Live Price (incl. GST)</p>
+                    <p class="font-serif font-bold text-2xl text-maroon">${fmtINR(calc.total)}</p>
+                  </div>
+                  <button type="button" onclick="showBreakup('${p.id}')" class="text-[11px] font-bold text-gold hover:text-maroon underline">
+                    Price Breakup
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="px-5 pb-5 grid grid-cols-2 gap-2">
+              <button type="button" onclick="addToBag('${p.id}')"
+                class="bg-cream hover:bg-goldLight/50 border border-gold/40 text-maroon font-bold text-xs py-2.5 rounded-full transition">
+                + Add to Bag
+              </button>
+              <button type="button" onclick="orderSingleWhatsApp('${p.id}')"
+                class="bg-maroon hover:bg-maroonDeep text-ivory font-bold text-xs py-2.5 rounded-full transition">
+                Order Now →
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function filterProducts(cat, btn) {
+      activeCategory = cat;
+      document.querySelectorAll(".cat-btn").forEach(b => {
+        b.className = "cat-btn bg-white border border-gold/30 text-maroon hover:border-maroon text-xs font-semibold px-4 py-2 rounded-full transition";
+      });
+      btn.className = "cat-btn bg-maroon text-ivory text-xs font-bold px-4 py-2 rounded-full transition";
+      renderProducts(false);
+    }
+
+    // Owner Live Rate Update Modal
+    function openRateModal() { document.getElementById("rateModal").classList.remove("hidden"); }
+    function closeRateModal() { document.getElementById("rateModal").classList.add("hidden"); }
+
+    document.getElementById("rateForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      liveRates.gold24_10g = parseInt(document.getElementById("input24k").value, 10) || liveRates.gold24_10g;
+      liveRates.gold22_10g = parseInt(document.getElementById("input22k").value, 10) || liveRates.gold22_10g;
+      liveRates.silver_1kg = parseInt(document.getElementById("inputSilver").value, 10) || liveRates.silver_1kg;
+
+      document.getElementById("topRate24").textContent = fmtINR(liveRates.gold24_10g);
+      document.getElementById("topRate22").textContent = fmtINR(liveRates.gold22_10g);
+      document.getElementById("topRateSilver").textContent = fmtINR(liveRates.silver_1kg);
+
+      closeRateModal();
+      renderProducts(true);
+      renderBag();
+    });
+
+    // Transparent Price Breakup Popup
+    function showBreakup(id) {
+      const p = products.find(x => x.id === id);
+      const c = calcProductPrice(p);
+      document.getElementById("bkCode").textContent = `${p.id} • ${p.purity} • ${p.weightGrams}g`;
+      document.getElementById("bkName").textContent = p.name;
+      document.getElementById("bkDetails").innerHTML = `
+        <div class="flex justify-between"><span class="text-muted">Metal Rate (${p.weightGrams}g × ${fmtINR(c.ratePerGram)}/g)</span><span class="font-semibold">${fmtINR(c.metalValue)}</span></div>
+        <div class="flex justify-between"><span class="text-muted">Making Charges (${p.makingPct}%)</span><span class="font-semibold">${fmtINR(c.makingCharge)}</span></div>
+        <div class="flex justify-between"><span class="text-muted">GST (3%)</span><span class="font-semibold">${fmtINR(c.gst)}</span></div>
+        <div class="pt-2.5 border-t border-gold/25 flex justify-between text-sm font-bold text-maroon"><span>Estimated Total</span><span>${fmtINR(c.total)}</span></div>
+      `;
+      document.getElementById("bkOrderBtn").onclick = () => orderSingleWhatsApp(p.id);
+      document.getElementById("breakupModal").classList.remove("hidden");
+    }
+    function closeBreakup() { document.getElementById("breakupModal").classList.add("hidden"); }
+
+    // Bag & Direct WhatsApp Ordering
+    function toggleBag() {
+      const d = document.getElementById("bagDrawer");
+      const closed = d.classList.contains("drawer-closed");
+      d.classList.toggle("drawer-closed", !closed);
+      d.classList.toggle("drawer-open", closed);
+    }
+
+    function addToBag(id) {
+      const p = products.find(x => x.id === id);
+      if (!bag.find(x => x.id === id)) bag.push(p);
+      renderBag();
+      toggleBag();
+    }
+
+    function removeFromBag(id) {
+      bag = bag.filter(x => x.id !== id);
+      renderBag();
+    }
+
+    function renderBag() {
+      document.getElementById("bagCount").textContent = bag.length;
+      document.getElementById("mobileBagCount").textContent = bag.length;
+      const box = document.getElementById("bagItems");
+
+      if (bag.length === 0) {
+        box.innerHTML = `<p class="text-xs text-muted text-center py-10">Your bag is empty. Tap "+ Add to Bag" on any jewellery design to lock today's live rate.</p>`;
+        document.getElementById("bagTotal").textContent = "₹0";
+        return;
+      }
+
+      let grandTotal = 0;
+      box.innerHTML = bag.map(p => {
+        const c = calcProductPrice(p);
+        grandTotal += c.total;
+        return `
+          <div class="bg-white border border-gold/25 rounded-2xl p-3.5 flex items-center justify-between gap-3">
+            <div>
+              <p class="text-[10px] font-bold text-gold">${p.id} • ${p.weightGrams}g • ${p.purity}</p>
+              <p class="font-serif font-bold text-lg text-maroon">${p.name}</p>
+              <p class="text-xs font-bold text-ink mt-0.5">${fmtINR(c.total)}</p>
+            </div>
+            <button type="button" onclick="removeFromBag('${p.id}')" class="text-xs text-rose-700 font-bold px-2.5 py-1 rounded-full bg-rose-50">Remove</button>
+          </div>
+        `;
+      }).join("");
+      document.getElementById("bagTotal").textContent = fmtINR(grandTotal);
+    }
+
+    function orderSingleWhatsApp(id) {
+      const p = products.find(x => x.id === id);
+      const c = calcProductPrice(p);
+      const msg = `Namaste Shree Alankar Jewellers! Mujhe is design ke baare mein order / rate-lock karna hai:\n• Code: ${p.id}\n• Design: ${p.name}\n• Weight & Purity: ${p.weightGrams}g (${p.purity})\n• Today's Est. Price: ${fmtINR(c.total)} (22K Rate: ${fmtINR(liveRates.gold22_10g)}/10g)`;
+      window.open(`https://wa.me/${shopPhone}?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    function checkoutBagWhatsApp() {
+      if (bag.length === 0) return;
+      const name = document.getElementById("custName").value.trim() || "Customer";
+      let total = 0;
+      const lines = bag.map((p, i) => {
+        const c = calcProductPrice(p);
+        total += c.total;
+        return `${i + 1}. ${p.name} (${p.id}, ${p.weightGrams}g) — ${fmtINR(c.total)}`;
+      }).join("\n");
+      const msg = `Namaste Shree Alankar Jewellers! Mera naam ${name} hai. Mujhe in designs ka order / availability confirm karni hai:\n${lines}\n\nTotal Est.: ${fmtINR(total)} (Today's 22K Gold: ${fmtINR(liveRates.gold22_10g)}/10g)`;
+      window.open(`https://wa.me/${shopPhone}?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    function bookVideoCall() {
+      const msg = `Namaste Shree Alankar Jewellers! Mujhe jewellery designs dekhne ke liye ek short WhatsApp Video Call book karni hai.`;
+      window.open(`https://wa.me/${shopPhone}?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    // Live-Rate-Synced Showroom AI Concierge (Zero-lag Offline-Safe Demo + Ready for Gemini API)
+    function toggleAiChat() {
+      const box = document.getElementById("jewelAiBox");
+      const closed = box.classList.contains("chat-closed");
+      box.classList.toggle("chat-closed", !closed);
+      box.classList.toggle("chat-open", closed);
+    }
+
+    function appendAiMsg(text, isUser) {
+      const box = document.getElementById("aiMessages");
+      const div = document.createElement("div");
+      div.className = isUser
+        ? "bg-maroon text-ivory p-3 rounded-2xl rounded-tr-none ml-8 leading-relaxed"
+        : "bg-white border border-gold/25 text-ink p-3 rounded-2xl rounded-tl-none mr-5 leading-relaxed";
+      div.textContent = text;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function askJewelAi(qText) {
+      const q = qText.trim();
+      if (!q) return;
+      appendAiMsg(q, true);
+
+      const lower = q.toLowerCase();
+      let reply = `Aaj ka live rate: 24K Gold ${fmtINR(liveRates.gold24_10g)}/10g, 22K Hallmarked Gold ${fmtINR(liveRates.gold22_10g)}/10g aur Silver ${fmtINR(liveRates.silver_1kg)}/kg hai. Kisi bhi design par "Order Now" tap karke aap seedha WhatsApp par book kar sakte hain!`;
+
+      if (lower.includes("exchange") || lower.includes("purana") || lower.includes("old")) {
+        reply = "Ji haan! Hum 100% transparent Karatmeter purity check ke saath old gold exchange dete hain — aap kisi bhi jeweller ka purana sona laakar naye BIS 916 HUID design mein exchange kar sakte hain.";
+      } else if (lower.includes("location") || lower.includes("address") || lower.includes("time") || lower.includes("timing") || lower.includes("kab")) {
+        reply = "Hamara showroom Main Road, Meena Bazar, Motihari mein hai (Tue–Sun: 10:30 AM – 8:30 PM, Monday Closed). Neeche Google Map par tap karke direct directions le sakte hain!";
+      } else if (lower.includes("bridal") || lower.includes("wedding") || lower.includes("haar") || lower.includes("necklace")) {
+        reply = `Hamare paas 22K HUID Bridal Haar, Choker aur Kangan sets 15g se 80g+ tak available hain. Aaj ke ${fmtINR(liveRates.gold22_10g)}/10g rate ke hisaab se live prices upar catalogue mein dekh sakte hain, ya WhatsApp Video Call book kar lein!`;
+      } else if (lower.includes("huid") || lower.includes("purity") || lower.includes("hallmark")) {
+        reply = "Hamari har gold jewellery 100% Government BIS 916 HUID Hallmarked hoti hai — aap 6-digit HUID code BIS Care app par live verify kar sakte hain.";
+      }
+
+      setTimeout(() => appendAiMsg(reply, false), 350);
+    }
+
+    document.getElementById("aiForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const inp = document.getElementById("aiInput");
+      const val = inp.value.trim();
+      if (!val) return;
+      inp.value = "";
+      askJewelAi(val);
+    });
+
+    renderProducts(false);
+    renderBag();
+  </script>
+</body>
+</html>
