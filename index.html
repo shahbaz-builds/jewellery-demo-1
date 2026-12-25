@@ -6,29 +6,29 @@
   <title>Shree Alankar | Royal Heritage Gold, Bridal & Diamond House</title>
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Flagship Editorial Luxury Fonts -->
+  <!-- Crisp High-Contrast Royal Jewellery Fonts (Mobile Perfected) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            obsidian: '#080605',
-            velvet: '#120E0B',
-            vault: '#18130F',
-            maroon: '#3B0A12',
-            gold: '#D4AF37',
-            goldBright: '#F5E1A4',
-            goldDim: '#9A7B2C',
-            silk: '#F4EDE1',
-            muted: '#A69A8C',
+            wineDark: '#140609',
+            wineMid: '#210A0F',
+            wineCard: '#2B0E14',
+            maroonRich: '#4A101B',
+            gold: '#E2BC5B',
+            goldBright: '#FFF0BE',
+            goldDeep: '#B3882B',
+            pearl: '#FFFBF2',
+            champagne: '#DECAB2',
           },
           fontFamily: {
             brand: ['"Cinzel"', 'serif'],
-            serif: ['"Cormorant Garamond"', 'serif'],
+            serif: ['"Playfair Display"', 'serif'],
             sans: ['"Plus Jakarta Sans"', 'sans-serif'],
           }
         }
@@ -41,83 +41,65 @@
 
     html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
     body {
-      background-color: #080605;
-      color: #F4EDE1;
+      background: radial-gradient(circle at top center, #2B0D14 0%, #140609 55%, #0E0406 100%);
+      color: #FFFBF2;
       overflow-x: hidden;
     }
 
-    /* 1. VELVET JEWELLERY BOX PRELOADER */
+    /* 1. ROYAL VELVET CURTAIN PRELOADER */
     #preloader {
       position: fixed;
       inset: 0;
       z-index: 100;
-      background: radial-gradient(circle at center, #1F140E 0%, #080605 75%);
+      background: radial-gradient(circle at center, #3A0D16 0%, #120407 78%);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      transition: opacity 0.85s var(--lux-ease), transform 1s var(--lux-ease), visibility 0.85s;
+      transition: opacity 0.8s var(--lux-ease), transform 0.9s var(--lux-ease), visibility 0.8s;
     }
     #preloader.loaded {
       opacity: 0;
-      transform: scale(1.06);
+      transform: scale(1.05);
       visibility: hidden;
       pointer-events: none;
     }
     .loader-bar {
       width: 0%;
-      animation: fillGold 1.1s var(--lux-ease) forwards;
+      animation: fillGold 1s var(--lux-ease) forwards;
     }
-    @keyframes fillGold {
-      to { width: 100%; }
-    }
+    @keyframes fillGold { to { width: 100%; } }
 
-    /* 2. METALLIC 24K GOLD FOIL TEXT SHIMMER */
+    /* 2. BRIGHT 24K GOLD FOIL SHIMMER */
     .gold-foil {
-      background: linear-gradient(110deg, #B58E31 15%, #FFF2C2 40%, #D4AF37 60%, #9E7722 85%);
+      background: linear-gradient(110deg, #C89E38 15%, #FFF4C8 42%, #E5C15C 62%, #B58A29 88%);
       background-size: 220% auto;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      animation: goldShimmer 5.5s linear infinite;
+      animation: goldShimmer 5s linear infinite;
     }
-    @keyframes goldShimmer {
-      to { background-position: 220% center; }
-    }
+    @keyframes goldShimmer { to { background-position: 220% center; } }
 
-    /* 3. CINEMATIC HERO MOTION REEL (KEN BURNS CROSSFADE CLIPS) */
+    /* 3. CINEMATIC HERO CROSSFADE */
     .hero-slide {
       position: absolute;
       inset: 0;
       opacity: 0;
-      transform: scale(1.12);
-      transition: opacity 1.8s ease-in-out, transform 8s linear;
-      will-change: opacity, transform;
+      transform: scale(1.1);
+      transition: opacity 1.6s ease-in-out, transform 7s linear;
     }
     .hero-slide.active {
-      opacity: 0.62;
+      opacity: 0.65;
       transform: scale(1.0);
     }
 
-    /* 4. SHOWROOM REEL CLIPS CONTINUOUS CINEMA MOTION */
-    @keyframes reelPan {
-      0% { transform: scale(1.02) translate(0%, 0%); }
-      50% { transform: scale(1.14) translate(-2%, -2%); }
-      100% { transform: scale(1.02) translate(0%, 0%); }
-    }
-    .reel-motion {
-      animation: reelPan 11s ease-in-out infinite;
-    }
-    .reel-card:nth-child(2) .reel-motion { animation-delay: -3s; }
-    .reel-card:nth-child(3) .reel-motion { animation-delay: -6s; }
-    .reel-card:nth-child(4) .reel-motion { animation-delay: -8s; }
-
-    /* 5. GOLD GLINT SWEEP TRANSITION ON CARDS */
+    /* 4. ROYAL VAULT CARD + GOLD GLINT SWEEP */
     .vault-card {
       position: relative;
-      background: linear-gradient(165deg, rgba(28, 22, 17, 0.96) 0%, rgba(12, 9, 7, 0.98) 100%);
-      border: 1px solid rgba(212, 175, 55, 0.22);
+      background: linear-gradient(165deg, rgba(48, 16, 23, 0.92) 0%, rgba(22, 7, 10, 0.97) 100%);
+      border: 1px solid rgba(226, 188, 91, 0.28);
       overflow: hidden;
-      transition: transform 0.45s var(--lux-ease), border-color 0.4s ease, box-shadow 0.45s var(--lux-ease);
+      transition: transform 0.4s var(--lux-ease), border-color 0.35s ease, box-shadow 0.4s var(--lux-ease);
     }
     .vault-card::after {
       content: "";
@@ -126,25 +108,50 @@
       left: -130%;
       width: 65%;
       height: 100%;
-      background: linear-gradient(105deg, transparent 20%, rgba(245, 225, 164, 0.14) 50%, transparent 80%);
+      background: linear-gradient(105deg, transparent 20%, rgba(255, 240, 190, 0.16) 50%, transparent 80%);
       transform: skewX(-18deg);
-      transition: left 0.85s var(--lux-ease);
+      transition: left 0.8s var(--lux-ease);
       pointer-events: none;
     }
     .vault-card:hover {
-      transform: translateY(-6px);
-      border-color: rgba(212, 175, 55, 0.65);
-      box-shadow: 0 28px 60px -22px rgba(212, 175, 55, 0.22);
+      transform: translateY(-5px);
+      border-color: rgba(226, 188, 91, 0.72);
+      box-shadow: 0 24px 55px -20px rgba(226, 188, 91, 0.28);
     }
-    .vault-card:hover::after {
-      left: 145%;
+    .vault-card:hover::after { left: 145%; }
+
+    /* 5. MULTI-CUT REEL CARD SCENE TRANSITIONS */
+    .reel-frame {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transform: scale(1.08);
+      transition: opacity 0.75s ease-in-out, transform 3.4s linear;
+    }
+    .reel-frame.active {
+      opacity: 1;
+      transform: scale(1.0);
+    }
+    .reel-progress-fill {
+      width: 0%;
+      transition: width 3.2s linear;
+    }
+    .reel-progress-fill.running {
+      width: 100%;
+    }
+    .reel-progress-fill.done {
+      width: 100%;
+      transition: none;
     }
 
-    /* 6. INFINITE HERITAGE MARQUEE */
+    /* 6. INFINITE ROYAL MARQUEE */
     .marquee-track {
       display: flex;
       width: max-content;
-      animation: marqueeScroll 28s linear infinite;
+      animation: marqueeScroll 26s linear infinite;
     }
     .marquee-track:hover { animation-play-state: paused; }
     @keyframes marqueeScroll {
@@ -152,29 +159,20 @@
       100% { transform: translateX(-50%); }
     }
 
-    /* 7. SCROLL REVEAL & GOLD LINE DRAW */
+    /* 7. SCROLL REVEAL */
     .reveal {
       opacity: 0;
-      transform: translateY(32px);
-      transition: opacity 0.85s var(--lux-ease), transform 0.85s var(--lux-ease);
+      transform: translateY(28px);
+      transition: opacity 0.8s var(--lux-ease), transform 0.8s var(--lux-ease);
     }
     .reveal.visible {
       opacity: 1;
       transform: translateY(0);
     }
-    .gold-rule {
-      height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.7), transparent);
-      transform: scaleX(0);
-      transition: transform 1.1s var(--lux-ease);
-    }
-    .reveal.visible .gold-rule {
-      transform: scaleX(1);
-    }
 
-    /* 8. LIVE PRICE FLASH GLOW */
+    /* 8. LIVE PRICE FLASH */
     @keyframes goldPulse {
-      0% { background-color: rgba(212, 175, 55, 0.45); color: #FFF; }
+      0% { background-color: rgba(226, 188, 91, 0.5); }
       100% { background-color: transparent; }
     }
     .price-flash {
@@ -183,323 +181,250 @@
     }
 
     /* DRAWERS & CHAT */
-    .drawer-closed { opacity: 0; pointer-events: none; transform: translateX(100%); transition: all 0.36s var(--lux-ease); }
-    .drawer-open { opacity: 1; pointer-events: auto; transform: translateX(0); transition: all 0.36s var(--lux-ease); }
-
-    .chat-closed { opacity: 0; transform: translateY(16px) scale(0.95); visibility: hidden; pointer-events: none; transition: all 0.28s var(--lux-ease); }
-    .chat-open { opacity: 1; transform: translateY(0) scale(1); visibility: visible; pointer-events: auto; transition: all 0.28s var(--lux-ease); }
-
-    /* Hide Scrollbar for Reels */
+    .drawer-closed { opacity: 0; pointer-events: none; transform: translateX(100%); transition: all 0.35s var(--lux-ease); }
+    .drawer-open { opacity: 1; pointer-events: auto; transform: translateX(0); transition: all 0.35s var(--lux-ease); }
+    .chat-closed { opacity: 0; transform: translateY(14px) scale(0.95); visibility: hidden; pointer-events: none; transition: all 0.26s var(--lux-ease); }
+    .chat-open { opacity: 1; transform: translateY(0) scale(1); visibility: visible; pointer-events: auto; transition: all 0.26s var(--lux-ease); }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body class="font-sans antialiased pb-24 md:pb-0 selection:bg-gold selection:text-obsidian">
+<body class="font-sans antialiased pb-24 md:pb-0 selection:bg-gold selection:text-wineDark">
 
-  <!-- CINEMATIC VELVET PRELOADER -->
+  <!-- ROYAL VELVET PRELOADER -->
   <div id="preloader">
-    <div class="w-16 h-16 rounded-full border border-gold/60 flex items-center justify-center mb-4 shadow-[0_0_40px_rgba(212,175,55,0.28)]">
+    <div class="w-16 h-16 rounded-full border-2 border-gold/70 bg-maroonRich/60 flex items-center justify-center mb-4 shadow-[0_0_45px_rgba(226,188,91,0.35)]">
       <span class="font-brand text-xl font-bold gold-foil tracking-widest">SA</span>
     </div>
-    <p class="font-brand text-lg sm:text-2xl tracking-[0.3em] gold-foil uppercase">Shree Alankar</p>
-    <p class="text-[10px] uppercase tracking-[0.38em] text-muted mt-1.5">Royal Heritage Jewellers</p>
-    <div class="w-44 h-[2px] bg-white/10 mt-6 overflow-hidden rounded-full">
-      <div class="loader-bar h-full bg-gradient-to-r from-goldDim via-goldBright to-gold"></div>
+    <p class="font-brand text-xl sm:text-2xl tracking-[0.28em] gold-foil uppercase">Shree Alankar</p>
+    <p class="text-[10px] uppercase tracking-[0.36em] text-champagne mt-1.5">Royal Bridal & Gold House</p>
+    <div class="w-44 h-[2px] bg-white/15 mt-6 overflow-hidden rounded-full">
+      <div class="loader-bar h-full bg-gradient-to-r from-goldDeep via-goldBright to-gold"></div>
     </div>
   </div>
 
-  <!-- LIVE RATE UPDATE TOAST NOTIFICATION -->
-  <div id="rateToast" class="fixed top-20 left-1/2 -translate-x-1/2 z-[90] opacity-0 pointer-events-none transition-all duration-500 bg-obsidian/95 border border-gold text-goldBright px-5 py-3 rounded-full shadow-[0_12px_40px_rgba(212,175,55,0.3)] text-xs font-semibold flex items-center gap-2 whitespace-nowrap">
+  <!-- LIVE RATE UPDATE TOAST -->
+  <div id="rateToast" class="fixed top-20 left-1/2 -translate-x-1/2 z-[95] opacity-0 pointer-events-none transition-all duration-500 bg-wineDark/95 border border-gold text-goldBright px-5 py-3 rounded-full shadow-[0_12px_40px_rgba(226,188,91,0.35)] text-xs font-bold flex items-center gap-2 whitespace-nowrap">
     <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-    <span id="rateToastText">All showroom jewellery prices recalculated live!</span>
+    <span id="rateToastText">Live jewellery prices updated!</span>
   </div>
 
-  <!-- 1. LIVE BULLION RATE BAR + OWNER DEMO TRIGGER -->
-  <div class="relative z-50 bg-maroon/95 border-b border-gold/30 text-[11px] sm:text-xs py-2.5 px-4 sm:px-8">
+  <!-- 1. LIVE BULLION RATE BAR + OWNER DEMO BUTTON -->
+  <div class="relative z-50 bg-maroonRich border-b border-gold/35 text-[11px] sm:text-xs py-2.5 px-4 sm:px-8">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-      <div class="flex flex-wrap items-center gap-x-5 gap-y-1 text-silk/90">
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-pearl">
         <span class="inline-flex items-center gap-1.5 font-bold text-goldBright uppercase tracking-wider text-[10px]">
           <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-          Live Bullion Desk
+          Today's Rate
         </span>
-        <span>24K (10g): <strong id="topRate24" class="text-white">₹79,800</strong></span>
-        <span>22K HUID (10g): <strong id="topRate22" class="text-goldBright">₹73,200</strong></span>
-        <span class="hidden sm:inline">Silver (1kg): <strong id="topRateSilver" class="text-white">₹92,000</strong></span>
+        <span>24K: <strong id="topRate24" class="text-white">₹79,800</strong></span>
+        <span>22K: <strong id="topRate22" class="text-goldBright">₹73,200</strong></span>
+        <span class="hidden sm:inline">Silver: <strong id="topRateSilver" class="text-white">₹92,000</strong></span>
       </div>
 
       <button type="button" onclick="openRateModal()"
-        class="bg-gold hover:bg-goldBright text-obsidian font-bold text-[10px] sm:text-[11px] uppercase tracking-wider px-3.5 py-1.5 rounded-full shadow-[0_0_20px_rgba(212,175,55,0.4)] transition">
-        ⚙ Update Today's Rate (Demo)
+        class="bg-gold hover:bg-goldBright text-wineDark font-extrabold text-[10px] sm:text-[11px] uppercase tracking-wider px-3.5 py-1.5 rounded-full shadow-[0_0_20px_rgba(226,188,91,0.45)] transition">
+        ⚙ Change Gold Rate (Demo)
       </button>
     </div>
   </div>
 
-  <!-- 2. TRANSPARENT GLASS FLAGSHIP NAVBAR -->
-  <header class="sticky top-0 z-40 bg-obsidian/80 backdrop-blur-xl border-b border-gold/20">
+  <!-- 2. ROYAL SHOWROOM NAVBAR -->
+  <header class="sticky top-0 z-40 bg-wineDark/85 backdrop-blur-xl border-b border-gold/25">
     <div class="max-w-7xl mx-auto px-4 sm:px-8 py-3.5 flex items-center justify-between">
-      <a href="#" class="flex items-center gap-3 group">
-        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-maroon to-obsidian border border-gold/60 flex items-center justify-center shadow-[0_0_20px_rgba(212,175,55,0.2)]">
+      <a href="#" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-maroonRich to-wineDark border border-gold/70 flex items-center justify-center shadow-[0_0_20px_rgba(226,188,91,0.25)]">
           <span class="font-brand font-bold text-sm gold-foil">SA</span>
         </div>
         <div class="leading-tight">
-          <p class="font-brand font-bold text-base sm:text-xl tracking-[0.14em] text-silk">SHREE ALANKAR</p>
-          <p class="text-[9px] font-semibold uppercase tracking-[0.32em] text-gold">Fine Gold & Bridal House</p>
+          <p class="font-brand font-bold text-base sm:text-xl tracking-[0.14em] text-pearl">SHREE ALANKAR</p>
+          <p class="text-[9px] font-bold uppercase tracking-[0.28em] text-gold">BIS 916 HUID Jewellers</p>
         </div>
       </a>
 
-      <nav class="hidden md:flex items-center gap-8 text-[11px] font-semibold uppercase tracking-[0.2em] text-muted">
+      <nav class="hidden md:flex items-center gap-8 text-[11px] font-bold uppercase tracking-[0.18em] text-champagne">
         <a href="#reels" class="hover:text-goldBright transition">Showroom Reels</a>
-        <a href="#vault" class="hover:text-goldBright transition">The Royal Vault</a>
-        <a href="#craft" class="hover:text-goldBright transition">Purity & Exchange</a>
-        <a href="#showroom" class="hover:text-goldBright transition">Visit Us</a>
+        <a href="#vault" class="hover:text-goldBright transition">Live Catalogue</a>
+        <a href="#craft" class="hover:text-goldBright transition">Purity Promise</a>
+        <a href="#showroom" class="hover:text-goldBright transition">Map & Visit</a>
       </nav>
 
-      <div class="flex items-center gap-2.5">
-        <button type="button" onclick="toggleBag()"
-          class="flex items-center gap-2 bg-vault hover:border-gold border border-gold/35 text-goldBright text-xs font-bold px-4 py-2 rounded-full transition">
-          <span>Bag</span>
-          <span id="bagCount" class="w-5 h-5 rounded-full bg-gold text-obsidian text-[10px] font-extrabold flex items-center justify-center">0</span>
-        </button>
-      </div>
+      <button type="button" onclick="toggleBag()"
+        class="flex items-center gap-2 bg-wineCard hover:border-gold border border-gold/45 text-goldBright text-xs font-bold px-4 py-2 rounded-full transition">
+        <span>Order Bag</span>
+        <span id="bagCount" class="w-5 h-5 rounded-full bg-gold text-wineDark text-[10px] font-extrabold flex items-center justify-center">0</span>
+      </button>
     </div>
   </header>
 
-  <!-- 3. FULL-SCREEN CINEMATIC MOTION HERO (VIDEO-REEL FEEL + GOLDEN PARTICLES) -->
-  <section class="relative min-h-[88vh] flex items-center overflow-hidden border-b border-gold/20">
-    <!-- Multi-Scene Animated Motion Backdrop -->
-    <div id="heroSlides" class="absolute inset-0 z-0 bg-obsidian">
-      <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=1600&q=85" alt="Bridal Gold Collection" class="hero-slide active w-full h-full object-cover" />
-      <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=1600&q=85" alt="Heritage Kundan Necklace" class="hero-slide w-full h-full object-cover" />
-      <img src="https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?auto=format&fit=crop&w=1600&q=85" alt="Royal Gold Craftsmanship" class="hero-slide w-full h-full object-cover" />
+  <!-- 3. FULL-SCREEN ROYAL CINEMA HERO + FLOATING GOLD SPARKLES -->
+  <section class="relative min-h-[86vh] flex items-center overflow-hidden border-b border-gold/25">
+    <div id="heroSlides" class="absolute inset-0 z-0 bg-wineDark">
+      <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=1500&q=85" alt="Bridal Gold Collection" class="hero-slide active w-full h-full object-cover" />
+      <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=1500&q=85" alt="Heritage Kundan Necklace" class="hero-slide w-full h-full object-cover" />
+      <img src="https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?auto=format&fit=crop&w=1500&q=85" alt="Royal Gold Craftsmanship" class="hero-slide w-full h-full object-cover" />
     </div>
 
-    <!-- Dramatic Cinema Vignette & Warm Maroon Glow -->
-    <div class="absolute inset-0 z-10 bg-gradient-to-r from-obsidian via-obsidian/80 to-obsidian/35"></div>
-    <div class="absolute inset-0 z-10 bg-gradient-to-t from-obsidian via-transparent to-obsidian/40"></div>
+    <!-- Rich Maroon-Wine Cinema Gradient -->
+    <div class="absolute inset-0 z-10 bg-gradient-to-r from-wineDark via-wineDark/82 to-maroonRich/35"></div>
+    <div class="absolute inset-0 z-10 bg-gradient-to-t from-wineDark via-transparent to-wineDark/45"></div>
 
-    <!-- Floating Golden Dust Canvas -->
-    <canvas id="goldDustCanvas" class="absolute inset-0 z-10 pointer-events-none opacity-75"></canvas>
+    <!-- Floating Golden Sparkles Canvas -->
+    <canvas id="goldDustCanvas" class="absolute inset-0 z-10 pointer-events-none opacity-80"></canvas>
 
-    <!-- Editorial Foreground Content -->
-    <div class="relative z-20 max-w-7xl mx-auto px-5 sm:px-8 py-16 sm:py-24 w-full grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
+    <div class="relative z-20 max-w-7xl mx-auto px-5 sm:px-8 py-14 sm:py-22 w-full grid grid-cols-1 lg:grid-cols-12 gap-9 items-end">
       <div class="lg:col-span-8">
-        <div class="inline-flex items-center gap-2.5 border border-gold/40 bg-obsidian/65 backdrop-blur-md px-4 py-1.5 rounded-full">
-          <span class="text-gold text-xs">✦</span>
-          <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.26em] text-goldBright">BIS 916 HUID Certified • Motihari Flagship</span>
+        <div class="inline-flex items-center gap-2 border border-gold/50 bg-maroonRich/75 backdrop-blur-md px-4 py-1.5 rounded-full">
+          <span class="text-goldBright text-xs">✦</span>
+          <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.22em] text-goldBright">100% BIS 916 HUID Hallmarked • Motihari</span>
         </div>
 
-        <h1 class="font-serif font-semibold text-5xl sm:text-7xl lg:text-[5.4rem] leading-[0.98] mt-6 tracking-tight text-silk">
-          Crafted in <span class="italic gold-foil font-bold">Pure Gold,</span><br />
+        <h1 class="font-serif font-bold text-4xl sm:text-6xl lg:text-[4.6rem] leading-[1.05] mt-5 tracking-tight text-pearl">
+          Crafted in <span class="italic gold-foil">Pure Gold,</span><br />
           Meant for Generations.
         </h1>
 
-        <p class="text-muted mt-6 text-sm sm:text-lg max-w-xl leading-relaxed">
-          Step inside our digital showroom — explore heirloom 22K bridal sets, everyday rings, and certified silver with <strong class="text-silk font-semibold">real-time daily bullion pricing</strong> and instant WhatsApp video-call viewing.
+        <p class="text-champagne mt-5 text-sm sm:text-base max-w-xl leading-relaxed">
+          Apne ghar baithe hamare latest 22K bridal sets, daily rings aur pure silver designs dekhein — <strong class="text-pearl font-bold">aaj ke live sona-chandi bhaav</strong> ke saath direct WhatsApp order ya video-call booking karein.
         </p>
 
-        <div class="mt-9 flex flex-col sm:flex-row gap-3.5">
+        <div class="mt-8 flex flex-col sm:flex-row gap-3">
           <a href="#vault"
-            class="text-center bg-gradient-to-r from-goldDim via-gold to-goldBright text-obsidian font-extrabold text-xs sm:text-sm uppercase tracking-[0.15em] px-8 py-4 rounded-full shadow-[0_14px_38px_rgba(212,175,55,0.32)] hover:scale-[1.02] transition">
-            Enter The Royal Vault →
+            class="text-center bg-gradient-to-r from-goldDeep via-gold to-goldBright text-wineDark font-extrabold text-xs sm:text-sm uppercase tracking-[0.14em] px-8 py-4 rounded-full shadow-[0_14px_38px_rgba(226,188,91,0.35)] hover:scale-[1.02] transition">
+            Explore Live Catalogue →
           </a>
           <a href="#reels"
-            class="text-center bg-white/5 hover:bg-white/10 backdrop-blur-md border border-gold/45 text-goldBright font-bold text-xs sm:text-sm uppercase tracking-[0.15em] px-8 py-4 rounded-full transition flex items-center justify-center gap-2">
-            <span>▶</span> Watch Showroom Clips
+            class="text-center bg-maroonRich/70 hover:bg-maroonRich backdrop-blur-md border border-gold/55 text-goldBright font-bold text-xs sm:text-sm uppercase tracking-[0.14em] px-8 py-4 rounded-full transition flex items-center justify-center gap-2">
+            <span>▶</span> Watch Showroom Reels
           </a>
         </div>
       </div>
 
-      <!-- Right Floating Cinema Scene Indicator & Live Rate Pill -->
-      <div class="lg:col-span-4 flex flex-col items-start lg:items-end gap-4">
-        <div class="bg-obsidian/75 backdrop-blur-xl border border-gold/30 rounded-2xl p-5 w-full sm:w-80">
-          <div class="flex items-center justify-between text-[10px] uppercase tracking-[0.22em] text-gold">
-            <span>Today's 22K Gold</span>
-            <span class="text-emerald-400 font-bold">● Live Sync</span>
+      <!-- Right Floating Live Gold Rate Card -->
+      <div class="lg:col-span-4 flex flex-col items-start lg:items-end gap-3.5">
+        <div class="bg-wineMid/85 backdrop-blur-xl border border-gold/45 rounded-2xl p-5 w-full sm:w-80 shadow-2xl">
+          <div class="flex items-center justify-between text-[10px] font-bold uppercase tracking-[0.2em] text-gold">
+            <span>Today's 22K Hallmarked</span>
+            <span class="text-emerald-400">● Auto-Synced</span>
           </div>
-          <p id="heroRate22" class="font-serif font-bold text-4xl text-silk mt-1">₹73,200 <span class="text-xs font-sans font-normal text-muted">/ 10g</span></p>
-          <p class="text-[11px] text-muted mt-1.5">Every ornament price below updates automatically when today's gold rate changes.</p>
-          <button type="button" onclick="openRateModal()" class="mt-3 text-[11px] font-bold text-goldBright hover:underline">
-            Test Live Rate Update →
+          <p id="heroRate22" class="font-serif font-bold text-4xl text-pearl mt-1.5">₹73,200 <span class="text-xs font-sans font-medium text-champagne">/ 10g</span></p>
+          <p class="text-[11px] text-champagne mt-2 leading-relaxed">Rate badalne par poore website ke sabhi designs ka price 1 second mein apne aap update hota hai.</p>
+          <button type="button" onclick="openRateModal()" class="mt-3 text-xs font-extrabold text-goldBright underline underline-offset-4">
+            ⚙ Test Live Rate Change →
           </button>
         </div>
 
-        <!-- Cinema Scene Dots -->
-        <div class="flex items-center gap-2 text-[10px] uppercase tracking-[0.2em] text-muted">
-          <span>Film</span>
+        <div class="flex items-center gap-2 text-[10px] uppercase tracking-[0.2em] text-champagne">
+          <span>Showreel</span>
           <span id="dot0" class="w-7 h-1 rounded-full bg-gold transition-all"></span>
-          <span id="dot1" class="w-2.5 h-1 rounded-full bg-white/25 transition-all"></span>
-          <span id="dot2" class="w-2.5 h-1 rounded-full bg-white/25 transition-all"></span>
+          <span id="dot1" class="w-2.5 h-1 rounded-full bg-white/30 transition-all"></span>
+          <span id="dot2" class="w-2.5 h-1 rounded-full bg-white/30 transition-all"></span>
         </div>
       </div>
     </div>
   </section>
 
   <!-- INFINITE ROYAL GOLD MARQUEE -->
-  <div class="bg-velvet border-b border-gold/20 py-3.5 overflow-hidden">
-    <div class="marquee-track text-[11px] font-brand tracking-[0.26em] text-goldBright/90 uppercase">
+  <div class="bg-maroonRich/80 border-b border-gold/25 py-3.5 overflow-hidden">
+    <div class="marquee-track text-[11px] font-brand tracking-[0.24em] text-goldBright uppercase">
       <div class="flex items-center gap-10 pr-10">
         <span>✦ 100% BIS 916 HUID Hallmarked</span>
         <span>✦ Zero-Deduction Old Gold Exchange</span>
         <span>✦ Live Daily Auto-Synced Rates</span>
         <span>✦ Direct WhatsApp Video-Call Shopping</span>
-        <span>✦ Custom Bridal Order Crafting</span>
+        <span>✦ Custom Bridal Orders</span>
       </div>
       <div class="flex items-center gap-10 pr-10">
         <span>✦ 100% BIS 916 HUID Hallmarked</span>
         <span>✦ Zero-Deduction Old Gold Exchange</span>
         <span>✦ Live Daily Auto-Synced Rates</span>
         <span>✦ Direct WhatsApp Video-Call Shopping</span>
-        <span>✦ Custom Bridal Order Crafting</span>
+        <span>✦ Custom Bridal Orders</span>
       </div>
     </div>
   </div>
 
-  <!-- 4. SHOWROOM REELS & MOTION CLIPS (9:16 VERTICAL CINEMA STRIP) -->
-  <section id="reels" class="px-4 sm:px-8 py-16 md:py-24 max-w-7xl mx-auto reveal">
-    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+  <!-- 4. INTERACTIVE SHOWROOM REELS (REAL VIDEO READY + MULTI-SHOT STORY PLAYER) -->
+  <section id="reels" class="px-4 sm:px-8 py-16 md:py-22 max-w-7xl mx-auto reveal">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-9">
       <div>
-        <p class="text-[11px] font-bold uppercase tracking-[0.28em] text-gold">In Motion • Showroom Reels</p>
-        <h2 class="font-serif font-semibold text-4xl sm:text-5xl text-silk mt-1.5">See Every Sparkle <span class="italic gold-foil">Come Alive.</span></h2>
+        <p class="text-[11px] font-bold uppercase tracking-[0.26em] text-gold">Showroom Reels & Clips</p>
+        <h2 class="font-serif font-bold text-3xl sm:text-5xl text-pearl mt-1.5">Watch Our Jewels <span class="italic gold-foil">In Motion.</span></h2>
       </div>
-      <p class="text-xs sm:text-sm text-muted max-w-md">Tap any clip to view full-screen details & book that exact design on WhatsApp. (Real shop reels upload directly here!)</p>
+      <p class="text-xs sm:text-sm text-champagne max-w-md">Kisi bhi Reel par tap karein — full-screen story player khulega jahan se customer seedha WhatsApp par book kar sakta hai.</p>
     </div>
 
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-      <!-- Reel 1 -->
-      <div onclick="openReel(0)" class="reel-card group relative aspect-[9/15] rounded-[24px] overflow-hidden border border-gold/30 cursor-pointer shadow-2xl">
-        <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=700&q=80" alt="Bridal Haar Reel" class="reel-motion w-full h-full object-cover" />
-        <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/20 to-obsidian/30"></div>
-        <div class="absolute top-3.5 inset-x-3.5 flex items-center justify-between">
-          <span class="bg-obsidian/70 backdrop-blur-md border border-gold/40 text-goldBright text-[9px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full flex items-center gap-1.5">
-            <span class="w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse"></span> Clip 01
-          </span>
-          <span class="w-8 h-8 rounded-full bg-gold/90 text-obsidian flex items-center justify-center text-xs font-bold group-hover:scale-110 transition">▶</span>
-        </div>
-        <div class="absolute bottom-4 inset-x-4">
-          <p class="text-[10px] uppercase tracking-widest text-goldBright">Bridal Vault • 34.5g</p>
-          <p class="font-serif text-xl sm:text-2xl font-bold text-white leading-tight mt-0.5">Maharani Kundan Haar</p>
-        </div>
-      </div>
-
-      <!-- Reel 2 -->
-      <div onclick="openReel(1)" class="reel-card group relative aspect-[9/15] rounded-[24px] overflow-hidden border border-gold/30 cursor-pointer shadow-2xl">
-        <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=700&q=80" alt="Nakshi Bangles Reel" class="reel-motion w-full h-full object-cover" />
-        <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/20 to-obsidian/30"></div>
-        <div class="absolute top-3.5 inset-x-3.5 flex items-center justify-between">
-          <span class="bg-obsidian/70 backdrop-blur-md border border-gold/40 text-goldBright text-[9px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full flex items-center gap-1.5">
-            <span class="w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse"></span> Clip 02
-          </span>
-          <span class="w-8 h-8 rounded-full bg-gold/90 text-obsidian flex items-center justify-center text-xs font-bold group-hover:scale-110 transition">▶</span>
-        </div>
-        <div class="absolute bottom-4 inset-x-4">
-          <p class="text-[10px] uppercase tracking-widest text-goldBright">22K Pair • 26.4g</p>
-          <p class="font-serif text-xl sm:text-2xl font-bold text-white leading-tight mt-0.5">Heritage Nakshi Kangan</p>
-        </div>
-      </div>
-
-      <!-- Reel 3 -->
-      <div onclick="openReel(2)" class="reel-card group relative aspect-[9/15] rounded-[24px] overflow-hidden border border-gold/30 cursor-pointer shadow-2xl">
-        <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=700&q=80" alt="Engagement Rings Reel" class="reel-motion w-full h-full object-cover" />
-        <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/20 to-obsidian/30"></div>
-        <div class="absolute top-3.5 inset-x-3.5 flex items-center justify-between">
-          <span class="bg-obsidian/70 backdrop-blur-md border border-gold/40 text-goldBright text-[9px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full flex items-center gap-1.5">
-            <span class="w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse"></span> Clip 03
-          </span>
-          <span class="w-8 h-8 rounded-full bg-gold/90 text-obsidian flex items-center justify-center text-xs font-bold group-hover:scale-110 transition">▶</span>
-        </div>
-        <div class="absolute bottom-4 inset-x-4">
-          <p class="text-[10px] uppercase tracking-widest text-goldBright">Engagement • 4.8g</p>
-          <p class="font-serif text-xl sm:text-2xl font-bold text-white leading-tight mt-0.5">Solitaire Filigree Ring</p>
-        </div>
-      </div>
-
-      <!-- Reel 4 -->
-      <div onclick="openReel(3)" class="reel-card group relative aspect-[9/15] rounded-[24px] overflow-hidden border border-gold/30 cursor-pointer shadow-2xl">
-        <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=700&q=80" alt="Chandbali Jhumka Reel" class="reel-motion w-full h-full object-cover" />
-        <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/20 to-obsidian/30"></div>
-        <div class="absolute top-3.5 inset-x-3.5 flex items-center justify-between">
-          <span class="bg-obsidian/70 backdrop-blur-md border border-gold/40 text-goldBright text-[9px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full flex items-center gap-1.5">
-            <span class="w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse"></span> Clip 04
-          </span>
-          <span class="w-8 h-8 rounded-full bg-gold/90 text-obsidian flex items-center justify-center text-xs font-bold group-hover:scale-110 transition">▶</span>
-        </div>
-        <div class="absolute bottom-4 inset-x-4">
-          <p class="text-[10px] uppercase tracking-widest text-goldBright">Festive • 11.2g</p>
-          <p class="font-serif text-xl sm:text-2xl font-bold text-white leading-tight mt-0.5">Royal Chandbali Jhumka</p>
-        </div>
-      </div>
-    </div>
+    <!-- 4 Dynamic Reels Rendered via JS (Auto-plays clip1.mp4..clip4.mp4 if uploaded, else runs smooth multi-cut story reels!) -->
+    <div id="reelsGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5"></div>
   </section>
 
   <!-- 5. THE ROYAL VAULT — LIVE AUTO-PRICED CATALOGUE -->
-  <section id="vault" class="px-4 sm:px-8 py-16 md:py-24 bg-velvet/70 border-y border-gold/15 reveal">
+  <section id="vault" class="px-4 sm:px-8 py-16 md:py-22 bg-wineMid/80 border-y border-gold/20 reveal">
     <div class="max-w-7xl mx-auto">
       <div class="text-center max-w-2xl mx-auto">
-        <p class="text-[11px] font-bold uppercase tracking-[0.28em] text-gold">Live Bullion-Synced Catalogue</p>
-        <h2 class="font-serif font-semibold text-4xl sm:text-6xl text-silk mt-2">The Royal <span class="italic gold-foil">Vault.</span></h2>
-        <p class="text-xs sm:text-sm text-muted mt-2.5">Hover any jewel for metallic sheen • Click "Price Breakup" for weight + making + 3% GST transparency.</p>
-        <div class="gold-rule mt-6 max-w-xs mx-auto"></div>
+        <p class="text-[11px] font-bold uppercase tracking-[0.26em] text-gold">Live Bullion-Synced Catalogue</p>
+        <h2 class="font-serif font-bold text-3xl sm:text-5xl text-pearl mt-2">The Royal <span class="italic gold-foil">Vault.</span></h2>
+        <p class="text-xs sm:text-sm text-champagne mt-2">Har product par exact weight, purity aur "Price Breakup" (Gold + Making + 3% GST) live dikhta hai.</p>
       </div>
 
       <!-- Luxury Filter Tabs -->
-      <div class="mt-9 flex flex-wrap justify-center gap-2.5">
-        <button type="button" onclick="filterProducts('all', this)" class="cat-btn bg-gold text-obsidian text-xs font-extrabold uppercase tracking-wider px-5 py-2.5 rounded-full transition">All Jewels</button>
-        <button type="button" onclick="filterProducts('necklace', this)" class="cat-btn bg-vault border border-gold/30 text-goldBright hover:border-gold text-xs font-semibold uppercase tracking-wider px-5 py-2.5 rounded-full transition">Bridal Necklaces</button>
-        <button type="button" onclick="filterProducts('bangles', this)" class="cat-btn bg-vault border border-gold/30 text-goldBright hover:border-gold text-xs font-semibold uppercase tracking-wider px-5 py-2.5 rounded-full transition">Bangles & Rings</button>
-        <button type="button" onclick="filterProducts('earrings', this)" class="cat-btn bg-vault border border-gold/30 text-goldBright hover:border-gold text-xs font-semibold uppercase tracking-wider px-5 py-2.5 rounded-full transition">Jhumkas</button>
-        <button type="button" onclick="filterProducts('silver', this)" class="cat-btn bg-vault border border-gold/30 text-goldBright hover:border-gold text-xs font-semibold uppercase tracking-wider px-5 py-2.5 rounded-full transition">Pure Silver</button>
+      <div class="mt-8 flex flex-wrap justify-center gap-2">
+        <button type="button" onclick="filterProducts('all', this)" class="cat-btn bg-gold text-wineDark text-xs font-extrabold uppercase tracking-wider px-5 py-2.5 rounded-full transition">All Jewels</button>
+        <button type="button" onclick="filterProducts('necklace', this)" class="cat-btn bg-wineCard border border-gold/35 text-goldBright hover:border-gold text-xs font-bold uppercase tracking-wider px-5 py-2.5 rounded-full transition">Bridal Necklaces</button>
+        <button type="button" onclick="filterProducts('bangles', this)" class="cat-btn bg-wineCard border border-gold/35 text-goldBright hover:border-gold text-xs font-bold uppercase tracking-wider px-5 py-2.5 rounded-full transition">Bangles & Rings</button>
+        <button type="button" onclick="filterProducts('earrings', this)" class="cat-btn bg-wineCard border border-gold/35 text-goldBright hover:border-gold text-xs font-bold uppercase tracking-wider px-5 py-2.5 rounded-full transition">Jhumkas</button>
+        <button type="button" onclick="filterProducts('silver', this)" class="cat-btn bg-wineCard border border-gold/35 text-goldBright hover:border-gold text-xs font-bold uppercase tracking-wider px-5 py-2.5 rounded-full transition">Pure Silver</button>
       </div>
 
-      <!-- Dynamic Jewellery Grid -->
-      <div id="productGrid" class="mt-11 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+      <div id="productGrid" class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
     </div>
   </section>
 
-  <!-- 6. EDITORIAL BRIDAL VIDEO-CALL & PURITY EXPERIENCE -->
-  <section id="craft" class="px-4 sm:px-8 py-16 md:py-24 max-w-7xl mx-auto reveal">
-    <div class="vault-card rounded-[32px] p-7 sm:p-12 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+  <!-- 6. PURITY GUARANTEE & WHATSAPP VIDEO SHOWCASE -->
+  <section id="craft" class="px-4 sm:px-8 py-16 md:py-22 max-w-7xl mx-auto reveal">
+    <div class="vault-card rounded-[30px] p-6 sm:p-11 grid grid-cols-1 lg:grid-cols-12 gap-9 items-center">
       <div class="lg:col-span-6">
-        <p class="text-[11px] font-bold uppercase tracking-[0.28em] text-gold">The Shree Alankar Standard</p>
-        <h2 class="font-serif font-semibold text-4xl sm:text-5xl text-silk mt-2 leading-tight">
-          Why Families Trust Us <span class="italic gold-foil">For Every Wedding.</span>
+        <p class="text-[11px] font-bold uppercase tracking-[0.26em] text-gold">The Shree Alankar Promise</p>
+        <h2 class="font-serif font-bold text-3xl sm:text-5xl text-pearl mt-2 leading-tight">
+          Pure Trust for <span class="italic gold-foil">Every Wedding.</span>
         </h2>
 
-        <div class="mt-8 space-y-5">
-          <div class="flex gap-4 pb-5 border-b border-gold/15">
+        <div class="mt-7 space-y-5">
+          <div class="flex gap-4 pb-5 border-b border-gold/20">
             <span class="font-brand text-xl text-gold shrink-0">01</span>
             <div>
-              <h3 class="font-serif text-2xl font-bold text-silk">6-Digit BIS HUID Guarantee</h3>
-              <p class="text-xs sm:text-sm text-muted mt-1 leading-relaxed">Verify purity instantly on the official Government BIS Care App before you pay a single rupee.</p>
+              <h3 class="font-serif text-xl sm:text-2xl font-bold text-pearl">6-Digit BIS HUID Hallmarked</h3>
+              <p class="text-xs sm:text-sm text-champagne mt-1 leading-relaxed">Har ornament par government HUID code jise aap BIS Care App par live verify kar sakte hain.</p>
             </div>
           </div>
-          <div class="flex gap-4 pb-5 border-b border-gold/15">
+          <div class="flex gap-4 pb-5 border-b border-gold/20">
             <span class="font-brand text-xl text-gold shrink-0">02</span>
             <div>
-              <h3 class="font-serif text-2xl font-bold text-silk">100% Old Gold Exchange Value</h3>
-              <p class="text-xs sm:text-sm text-muted mt-1 leading-relaxed">Live German Karatmeter purity testing right in front of your family — zero hidden melting cuts.</p>
+              <h3 class="font-serif text-xl sm:text-2xl font-bold text-pearl">100% Old Gold Exchange</h3>
+              <p class="text-xs sm:text-sm text-champagne mt-1 leading-relaxed">Aapke saamne Karatmeter machine par purity test karke purane sone ka poora value milta hai.</p>
             </div>
           </div>
           <div class="flex gap-4">
             <span class="font-brand text-xl text-gold shrink-0">03</span>
             <div>
-              <h3 class="font-serif text-2xl font-bold text-silk">Private WhatsApp Video Showroom</h3>
-              <p class="text-xs sm:text-sm text-muted mt-1 leading-relaxed">Can't visit today? See bridal necklaces live on HD video call from home and lock today's gold rate.</p>
+              <h3 class="font-serif text-xl sm:text-2xl font-bold text-pearl">Live WhatsApp Video Shopping</h3>
+              <p class="text-xs sm:text-sm text-champagne mt-1 leading-relaxed">Ghar baithe HD video call par bridal haar aur choodi dekhein aur aaj ka gold rate lock karein.</p>
             </div>
           </div>
         </div>
       </div>
 
       <div class="lg:col-span-6">
-        <div class="relative rounded-[26px] overflow-hidden border border-gold/35 h-[380px] sm:h-[460px]">
-          <img src="https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?auto=format&fit=crop&w=1000&q=85" alt="Bridal Private Appointment" class="reel-motion w-full h-full object-cover" />
-          <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/25 to-transparent"></div>
-          <div class="absolute bottom-6 inset-x-6 bg-obsidian/80 backdrop-blur-xl border border-gold/35 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="relative rounded-[24px] overflow-hidden border border-gold/40 h-[350px] sm:h-[440px]">
+          <img src="https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?auto=format&fit=crop&w=1000&q=85" alt="Bridal Video Appointment" class="w-full h-full object-cover" />
+          <div class="absolute inset-0 bg-gradient-to-t from-wineDark via-wineDark/25 to-transparent"></div>
+          <div class="absolute bottom-5 inset-x-5 bg-wineDark/85 backdrop-blur-xl border border-gold/45 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <p class="text-[10px] font-bold uppercase tracking-[0.22em] text-goldBright">VIP Bridal Concierge</p>
-              <p class="font-serif text-2xl font-bold text-white mt-0.5">Book a Live Video Showcase</p>
+              <p class="font-serif text-2xl font-bold text-pearl mt-0.5">Book a Live Video Call</p>
             </div>
             <button type="button" onclick="bookVideoCall()"
-              class="shrink-0 bg-gold hover:bg-goldBright text-obsidian font-extrabold text-xs uppercase tracking-wider px-5 py-3 rounded-full transition">
+              class="shrink-0 bg-gold hover:bg-goldBright text-wineDark font-extrabold text-xs uppercase tracking-wider px-5 py-3 rounded-full transition">
               Book Now →
             </button>
           </div>
@@ -510,48 +435,48 @@
 
   <!-- 7. SHOWROOM LOCATION & LIVE GOOGLE MAP -->
   <section id="showroom" class="px-4 sm:px-8 pb-20 max-w-7xl mx-auto reveal">
-    <div class="vault-card rounded-[32px] overflow-hidden grid grid-cols-1 lg:grid-cols-12">
-      <div class="lg:col-span-5 p-7 sm:p-10 flex flex-col justify-between bg-gradient-to-b from-maroon/40 to-obsidian">
+    <div class="vault-card rounded-[30px] overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+      <div class="lg:col-span-5 p-7 sm:p-10 flex flex-col justify-between bg-gradient-to-b from-maroonRich/60 to-wineDark">
         <div>
-          <p class="text-[11px] font-bold uppercase tracking-[0.28em] text-gold">Visit The Showroom</p>
-          <h2 class="font-serif font-semibold text-4xl text-silk mt-2">Motihari Flagship</h2>
-          <p class="text-xs sm:text-sm text-muted mt-2.5 leading-relaxed">
-            Walk in for bridal trials, live Karatmeter checking, or custom heirloom orders crafted to your weight & budget.
+          <p class="text-[11px] font-bold uppercase tracking-[0.26em] text-gold">Visit The Showroom</p>
+          <h2 class="font-serif font-bold text-3xl sm:text-4xl text-pearl mt-1.5">Motihari Flagship</h2>
+          <p class="text-xs sm:text-sm text-champagne mt-2 leading-relaxed">
+            Direct Google Maps directions ke saath hamare showroom par aayein ya custom wedding jewellery banwayein.
           </p>
 
-          <div class="mt-7 space-y-4 text-sm">
-            <div class="pb-3.5 border-b border-gold/20">
+          <div class="mt-6 space-y-4 text-sm">
+            <div class="pb-3.5 border-b border-gold/25">
               <p class="text-[10px] font-bold uppercase tracking-[0.22em] text-gold">Address</p>
-              <p class="text-silk font-medium mt-1">Main Road, Meena Bazar, Motihari, Bihar 845401</p>
+              <p class="text-pearl font-semibold mt-1">Main Road, Meena Bazar, Motihari, Bihar 845401</p>
             </div>
-            <div class="pb-3.5 border-b border-gold/20">
-              <p class="text-[10px] font-bold uppercase tracking-[0.22em] text-gold">Showroom Hours</p>
-              <p class="text-silk font-medium mt-1">Tue – Sun: 10:30 AM – 8:30 PM (Mon Closed)</p>
+            <div class="pb-3.5 border-b border-gold/25">
+              <p class="text-[10px] font-bold uppercase tracking-[0.22em] text-gold">Showroom Timings</p>
+              <p class="text-pearl font-semibold mt-1">Tue – Sun: 10:30 AM – 8:30 PM (Mon Closed)</p>
             </div>
             <div>
-              <p class="text-[10px] font-bold uppercase tracking-[0.22em] text-gold">Direct Desk</p>
+              <p class="text-[10px] font-bold uppercase tracking-[0.22em] text-gold">Direct Showroom Desk</p>
               <p class="text-goldBright font-bold mt-1">+91 77818 97778</p>
             </div>
           </div>
         </div>
 
-        <div class="mt-8 flex flex-col sm:flex-row gap-3">
+        <div class="mt-7 flex flex-col sm:flex-row gap-3">
           <a href="https://maps.google.com/?q=Meena+Bazar+Motihari+Bihar" target="_blank"
-            class="flex-1 text-center bg-gold hover:bg-goldBright text-obsidian font-extrabold text-xs uppercase tracking-wider py-3.5 rounded-full transition">
-            Get Directions →
+            class="flex-1 text-center bg-gold hover:bg-goldBright text-wineDark font-extrabold text-xs uppercase tracking-wider py-3.5 rounded-full transition">
+            Open Google Maps →
           </a>
           <a href="tel:+917781897778"
-            class="flex-1 text-center border border-gold/50 text-goldBright hover:bg-gold/10 font-bold text-xs uppercase tracking-wider py-3.5 rounded-full transition">
+            class="flex-1 text-center border border-gold/60 text-goldBright hover:bg-gold/15 font-bold text-xs uppercase tracking-wider py-3.5 rounded-full transition">
             Call Showroom
           </a>
         </div>
       </div>
 
-      <div class="lg:col-span-7 min-h-[360px] bg-velvet">
+      <div class="lg:col-span-7 min-h-[340px] bg-wineMid">
         <iframe
-          title="Shree Alankar Showroom Location"
+          title="Showroom Google Map"
           src="https://maps.google.com/maps?q=Motihari,%20Bihar&t=&z=14&ie=UTF8&iwloc=&output=embed"
-          class="w-full h-full min-h-[360px] border-0 grayscale-[20%] contrast-[1.05]"
+          class="w-full h-full min-h-[340px] border-0"
           loading="lazy"
           referrerpolicy="no-referrer-when-downgrade">
         </iframe>
@@ -560,74 +485,96 @@
   </section>
 
   <!-- FOOTER -->
-  <footer class="border-t border-gold/20 bg-obsidian text-center py-10 px-5 text-xs text-muted">
-    <p class="font-brand text-2xl tracking-[0.22em] gold-foil">SHREE ALANKAR</p>
-    <p class="text-[10px] uppercase tracking-[0.28em] text-muted mt-1">100% BIS 916 HUID Hallmarked • Gold • Diamond • Silver</p>
-    <p class="mt-4 text-muted/50">Flagship Luxury Showroom Demo Crafted by Grooty Studio.</p>
+  <footer class="border-t border-gold/25 bg-wineDark text-center py-9 px-5 text-xs text-champagne">
+    <p class="font-brand text-2xl tracking-[0.2em] gold-foil">SHREE ALANKAR</p>
+    <p class="text-[10px] uppercase tracking-[0.26em] text-champagne/80 mt-1">100% BIS 916 HUID Hallmarked • Gold • Diamond • Silver</p>
+    <p class="mt-3 text-champagne/55">Royal Showroom Demo Crafted by Grooty Studio.</p>
   </footer>
 
-  <!-- MOBILE BOTTOM BAR -->
-  <div class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-obsidian/95 backdrop-blur-xl border-t border-gold/25 px-4 py-3 flex gap-2.5">
-    <button type="button" onclick="openRateModal()" class="flex-1 text-center border border-gold/50 text-goldBright font-bold text-xs py-3 rounded-full">
-      ⚙ Live Rate
+  <!-- MOBILE STICKY BOTTOM BAR -->
+  <div class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-wineDark/95 backdrop-blur-xl border-t border-gold/30 px-4 py-3 flex gap-2.5">
+    <button type="button" onclick="openRateModal()" class="flex-1 text-center border border-gold/60 text-goldBright font-bold text-xs py-3 rounded-full">
+      ⚙ Live Gold Rate
     </button>
-    <button type="button" onclick="toggleBag()" class="flex-1 text-center bg-gold text-obsidian font-extrabold text-xs py-3 rounded-full">
+    <button type="button" onclick="toggleBag()" class="flex-1 text-center bg-gold text-wineDark font-extrabold text-xs py-3 rounded-full">
       Order Bag (<span id="mobileBagCount">0</span>)
     </button>
   </div>
 
-  <!-- FULLSCREEN REEL / CLIP LIGHTBOX MODAL -->
-  <div id="reelModal" class="hidden fixed inset-0 z-[80] bg-black/90 backdrop-blur-md flex items-center justify-center p-4">
-    <div class="relative w-full max-w-sm aspect-[9/16] max-h-[86vh] rounded-[28px] overflow-hidden border border-gold/50 bg-obsidian shadow-[0_0_60px_rgba(212,175,55,0.25)]">
-      <img id="reelModalImg" src="" alt="Jewellery Clip" class="reel-motion w-full h-full object-cover" />
-      <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-obsidian/60"></div>
+  <!-- FULLSCREEN INTERACTIVE REEL / STORY PLAYER MODAL -->
+  <div id="reelModal" class="hidden fixed inset-0 z-[90] bg-black/92 backdrop-blur-md flex items-center justify-center p-3 sm:p-5">
+    <div class="relative w-full max-w-[380px] aspect-[9/16] max-h-[88vh] rounded-[28px] overflow-hidden border-2 border-gold/55 bg-wineDark shadow-[0_0_70px_rgba(226,188,91,0.3)]">
+      <!-- Real Video Slot inside Modal -->
+      <video id="modalVideo" class="hidden absolute inset-0 w-full h-full object-cover z-10" autoplay muted loop playsinline></video>
+      <!-- Multi-shot Animated Image Backdrop -->
+      <img id="modalImg" src="" alt="Jewellery Reel" class="absolute inset-0 w-full h-full object-cover transition-all duration-700" />
+      <div class="absolute inset-0 z-20 bg-gradient-to-t from-wineDark via-transparent to-wineDark/70 pointer-events-none"></div>
 
-      <!-- Progress Bar -->
-      <div class="absolute top-3 inset-x-4 flex gap-1.5">
-        <div class="h-1 flex-1 bg-white/25 rounded-full overflow-hidden"><div class="h-full bg-gold w-full"></div></div>
+      <!-- Top Story Progress Bars -->
+      <div id="modalBars" class="absolute top-3.5 inset-x-4 z-30 flex gap-1.5"></div>
+
+      <!-- Top Header -->
+      <div class="absolute top-7 inset-x-4 z-30 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="w-7 h-7 rounded-full bg-maroonRich border border-gold text-goldBright font-brand text-[10px] font-bold flex items-center justify-center">SA</span>
+          <div>
+            <p class="text-xs font-bold text-pearl leading-none">Shree Alankar</p>
+            <p id="modalClipTag" class="text-[10px] text-goldBright mt-0.5">Showroom Reel</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="toggleModalPause()" id="modalPauseBtn" class="w-8 h-8 rounded-full bg-wineDark/75 border border-gold/45 text-pearl text-xs font-bold">❚❚</button>
+          <button type="button" onclick="closeReel()" class="w-8 h-8 rounded-full bg-wineDark/75 border border-gold/45 text-pearl text-xs font-bold">✕</button>
+        </div>
       </div>
 
-      <button type="button" onclick="closeReel()" class="absolute top-6 right-4 w-9 h-9 rounded-full bg-obsidian/70 border border-gold/40 text-white font-bold text-sm">✕</button>
+      <!-- Left/Right Tap Navigation Zones -->
+      <button type="button" onclick="prevReel()" aria-label="Previous Reel" class="absolute left-0 top-20 bottom-44 w-1/3 z-25"></button>
+      <button type="button" onclick="nextReel()" aria-label="Next Reel" class="absolute right-0 top-20 bottom-44 w-1/3 z-25"></button>
 
-      <div class="absolute bottom-5 inset-x-5">
-        <span id="reelModalMeta" class="text-[10px] font-bold uppercase tracking-[0.22em] text-goldBright"></span>
-        <h3 id="reelModalTitle" class="font-serif text-3xl font-bold text-white mt-0.5"></h3>
+      <!-- Bottom Reel Details & Instant Order -->
+      <div class="absolute bottom-5 inset-x-5 z-30">
+        <span id="reelModalMeta" class="inline-block bg-maroonRich/85 border border-gold/45 text-goldBright text-[10px] font-bold uppercase tracking-[0.18em] px-3 py-1 rounded-full"></span>
+        <h3 id="reelModalTitle" class="font-serif text-3xl font-bold text-pearl mt-2 leading-tight"></h3>
         <p id="reelModalPrice" class="font-serif text-2xl font-bold gold-foil mt-1"></p>
-        <div class="mt-4 flex gap-2.5">
-          <button id="reelOrderBtn" type="button" class="flex-1 bg-gold hover:bg-goldBright text-obsidian font-extrabold text-xs uppercase tracking-wider py-3.5 rounded-full transition">
+
+        <div class="mt-4 flex items-center gap-2.5">
+          <button type="button" onclick="prevReel()" class="w-11 h-11 shrink-0 rounded-full bg-wineDark/80 border border-gold/45 text-goldBright font-bold">‹</button>
+          <button id="reelOrderBtn" type="button" class="flex-1 bg-gradient-to-r from-goldDeep via-gold to-goldBright text-wineDark font-extrabold text-xs uppercase tracking-wider py-3.5 rounded-full shadow-lg">
             Order / Lock Rate →
           </button>
+          <button type="button" onclick="nextReel()" class="w-11 h-11 shrink-0 rounded-full bg-wineDark/80 border border-gold/45 text-goldBright font-bold">›</button>
         </div>
       </div>
     </div>
   </div>
 
   <!-- MODAL: OWNER DAILY GOLD RATE UPDATER -->
-  <div id="rateModal" class="hidden fixed inset-0 z-[85] bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
-    <div class="bg-velvet border border-gold/50 rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-[0_0_50px_rgba(212,175,55,0.2)]">
+  <div id="rateModal" class="hidden fixed inset-0 z-[92] bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="bg-wineMid border border-gold/55 rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-[0_0_55px_rgba(226,188,91,0.25)]">
       <div class="flex items-center justify-between">
         <div>
-          <span class="text-[10px] font-bold uppercase tracking-[0.24em] text-gold">10-Second Owner Panel</span>
-          <h3 class="font-serif font-bold text-3xl text-silk">Update Today's Rate</h3>
+          <span class="text-[10px] font-bold uppercase tracking-[0.22em] text-gold">10-Second Owner Panel</span>
+          <h3 class="font-serif font-bold text-3xl text-pearl">Update Today's Rate</h3>
         </div>
-        <button type="button" onclick="closeRateModal()" class="w-8 h-8 rounded-full bg-white/10 text-silk font-bold text-sm">✕</button>
+        <button type="button" onclick="closeRateModal()" class="w-8 h-8 rounded-full bg-white/10 text-pearl font-bold text-sm">✕</button>
       </div>
-      <p class="text-xs text-muted mt-1.5">Aaj ka sona/chandi bhaav change karke "Apply" dabaiye — poore website ke har design ka price turant auto-recalculate ho jaayega.</p>
+      <p class="text-xs text-champagne mt-1.5">Aaj ka sona/chandi bhaav change karke dabaiye — poore website ke sabhi designs ka rate turant auto-recalculate ho jaayega.</p>
 
       <form id="rateForm" class="mt-5 space-y-3.5">
         <div>
-          <label class="block text-xs font-semibold text-goldBright mb-1">24K Gold (per 10g ₹)</label>
-          <input id="input24k" type="number" value="79800" required class="w-full px-4 py-3 rounded-xl bg-obsidian border border-gold/35 text-sm font-bold text-white outline-none focus:border-gold" />
+          <label class="block text-xs font-bold text-goldBright mb-1">24K Gold (per 10g ₹)</label>
+          <input id="input24k" type="number" value="79800" required class="w-full px-4 py-3 rounded-xl bg-wineDark border border-gold/40 text-sm font-bold text-pearl outline-none focus:border-gold" />
         </div>
         <div>
-          <label class="block text-xs font-semibold text-goldBright mb-1">22K Hallmarked Gold (per 10g ₹)</label>
-          <input id="input22k" type="number" value="73200" required class="w-full px-4 py-3 rounded-xl bg-obsidian border border-gold/35 text-sm font-bold text-white outline-none focus:border-gold" />
+          <label class="block text-xs font-bold text-goldBright mb-1">22K Hallmarked Gold (per 10g ₹)</label>
+          <input id="input22k" type="number" value="73200" required class="w-full px-4 py-3 rounded-xl bg-wineDark border border-gold/40 text-sm font-bold text-pearl outline-none focus:border-gold" />
         </div>
         <div>
-          <label class="block text-xs font-semibold text-goldBright mb-1">Silver (per 1 kg ₹)</label>
-          <input id="inputSilver" type="number" value="92000" required class="w-full px-4 py-3 rounded-xl bg-obsidian border border-gold/35 text-sm font-bold text-white outline-none focus:border-gold" />
+          <label class="block text-xs font-bold text-goldBright mb-1">Silver (per 1 kg ₹)</label>
+          <input id="inputSilver" type="number" value="92000" required class="w-full px-4 py-3 rounded-xl bg-wineDark border border-gold/40 text-sm font-bold text-pearl outline-none focus:border-gold" />
         </div>
-        <button type="submit" class="w-full bg-gradient-to-r from-goldDim via-gold to-goldBright text-obsidian font-extrabold text-xs uppercase tracking-[0.16em] py-4 rounded-full shadow-lg transition">
+        <button type="submit" class="w-full bg-gradient-to-r from-goldDeep via-gold to-goldBright text-wineDark font-extrabold text-xs uppercase tracking-[0.16em] py-4 rounded-full shadow-lg">
           Recalculate Entire Website ✨
         </button>
       </form>
@@ -635,45 +582,45 @@
   </div>
 
   <!-- MODAL: TRANSPARENT PRICE BREAKUP -->
-  <div id="breakupModal" class="hidden fixed inset-0 z-[85] bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
-    <div class="bg-velvet border border-gold/50 rounded-3xl max-w-md w-full p-6 shadow-2xl">
+  <div id="breakupModal" class="hidden fixed inset-0 z-[92] bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="bg-wineMid border border-gold/55 rounded-3xl max-w-md w-full p-6 shadow-2xl">
       <div class="flex items-start justify-between gap-3">
         <div>
-          <span id="bkCode" class="text-[10px] font-bold uppercase tracking-[0.22em] text-gold"></span>
-          <h3 id="bkName" class="font-serif font-bold text-3xl text-silk"></h3>
+          <span id="bkCode" class="text-[10px] font-bold uppercase tracking-[0.2em] text-gold"></span>
+          <h3 id="bkName" class="font-serif font-bold text-3xl text-pearl"></h3>
         </div>
-        <button type="button" onclick="closeBreakup()" class="w-8 h-8 rounded-full bg-white/10 text-silk font-bold text-sm">✕</button>
+        <button type="button" onclick="closeBreakup()" class="w-8 h-8 rounded-full bg-white/10 text-pearl font-bold text-sm">✕</button>
       </div>
-      <div id="bkDetails" class="mt-4 bg-obsidian border border-gold/25 rounded-2xl p-4 space-y-3 text-xs"></div>
-      <p class="text-[11px] text-muted mt-3">*Final showroom invoice is calculated on exact digital scale weight & day's bullion rate.</p>
-      <button id="bkOrderBtn" type="button" class="mt-5 w-full bg-gold hover:bg-goldBright text-obsidian font-extrabold text-xs uppercase tracking-wider py-3.5 rounded-full transition">
+      <div id="bkDetails" class="mt-4 bg-wineDark border border-gold/30 rounded-2xl p-4 space-y-3 text-xs"></div>
+      <p class="text-[11px] text-champagne mt-3">*Final showroom bill digital scale weight & day's bullion rate par banta hai.</p>
+      <button id="bkOrderBtn" type="button" class="mt-5 w-full bg-gold hover:bg-goldBright text-wineDark font-extrabold text-xs uppercase tracking-wider py-3.5 rounded-full">
         Lock Today's Rate on WhatsApp →
       </button>
     </div>
   </div>
 
-  <!-- VELVET SLIDE-OUT ORDER BAG -->
-  <div id="bagDrawer" class="drawer-closed fixed inset-0 z-[85] flex justify-end bg-black/70 backdrop-blur-sm">
-    <div class="w-full max-w-md bg-velvet border-l border-gold/30 h-full flex flex-col justify-between shadow-2xl">
-      <div class="p-5 bg-maroon/90 border-b border-gold/25 flex items-center justify-between">
+  <!-- SLIDE-OUT ROYAL ORDER BAG -->
+  <div id="bagDrawer" class="drawer-closed fixed inset-0 z-[92] flex justify-end bg-black/75 backdrop-blur-sm">
+    <div class="w-full max-w-md bg-wineMid border-l border-gold/35 h-full flex flex-col justify-between shadow-2xl">
+      <div class="p-5 bg-maroonRich border-b border-gold/30 flex items-center justify-between">
         <div>
-          <h3 class="font-serif text-2xl font-bold text-silk">Your Royal Bag</h3>
-          <p class="text-[11px] text-goldBright">Zero-Commission Direct Showroom Order</p>
+          <h3 class="font-serif text-2xl font-bold text-pearl">Your Royal Bag</h3>
+          <p class="text-[11px] text-goldBright">0% Commission Direct Showroom Order</p>
         </div>
-        <button type="button" onclick="toggleBag()" class="w-8 h-8 rounded-full bg-white/10 text-white text-sm font-bold">✕</button>
+        <button type="button" onclick="toggleBag()" class="w-8 h-8 rounded-full bg-white/15 text-pearl text-sm font-bold">✕</button>
       </div>
 
       <div id="bagItems" class="flex-1 p-5 overflow-y-auto space-y-3"></div>
 
-      <div class="p-5 bg-obsidian border-t border-gold/25 space-y-3">
+      <div class="p-5 bg-wineDark border-t border-gold/30 space-y-3">
         <div class="flex items-center justify-between text-sm">
-          <span class="text-muted">Estimated Total (incl. 3% GST)</span>
+          <span class="text-champagne">Estimated Total (incl. 3% GST)</span>
           <span id="bagTotal" class="font-serif font-bold text-3xl gold-foil">₹0</span>
         </div>
         <input id="custName" type="text" placeholder="Your Name (optional)"
-          class="w-full px-4 py-3 rounded-xl bg-velvet border border-gold/30 text-xs text-white placeholder:text-muted outline-none focus:border-gold" />
+          class="w-full px-4 py-3 rounded-xl bg-wineMid border border-gold/35 text-xs text-pearl placeholder:text-champagne/60 outline-none focus:border-gold" />
         <button type="button" onclick="checkoutBagWhatsApp()"
-          class="w-full bg-gradient-to-r from-goldDim via-gold to-goldBright text-obsidian font-extrabold text-xs uppercase tracking-wider py-4 rounded-full transition">
+          class="w-full bg-gradient-to-r from-goldDeep via-gold to-goldBright text-wineDark font-extrabold text-xs uppercase tracking-wider py-4 rounded-full">
           Confirm Order on WhatsApp →
         </button>
       </div>
@@ -682,65 +629,63 @@
 
   <!-- 8. 24/7 LIVE-RATE AI JEWELLERY CONCIERGE -->
   <div class="fixed bottom-20 md:bottom-6 right-4 sm:right-6 z-50">
-    <div id="jewelAiBox" class="chat-closed mb-3 w-[315px] sm:w-[365px] bg-velvet border border-gold/45 rounded-[26px] shadow-[0_24px_65px_rgba(0,0,0,0.9)] overflow-hidden">
-      <div class="bg-maroon px-4 py-3.5 border-b border-gold/25 flex items-center justify-between">
+    <div id="jewelAiBox" class="chat-closed mb-3 w-[315px] sm:w-[365px] bg-wineMid border border-gold/50 rounded-[26px] shadow-[0_24px_65px_rgba(0,0,0,0.9)] overflow-hidden">
+      <div class="bg-maroonRich px-4 py-3.5 border-b border-gold/30 flex items-center justify-between">
         <div>
-          <p class="text-sm font-bold text-silk flex items-center gap-2">
+          <p class="text-sm font-bold text-pearl flex items-center gap-2">
             <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
             Royal AI Concierge
           </p>
-          <p class="text-[11px] text-goldBright">Live Gold Rate, Bridal & Exchange Desk</p>
+          <p class="text-[11px] text-goldBright">Live Gold Rate, Bridal & Exchange Help</p>
         </div>
         <button type="button" onclick="toggleAiChat()" class="text-goldBright hover:text-white text-base">✕</button>
       </div>
 
-      <div id="aiMessages" class="p-4 h-60 overflow-y-auto space-y-2.5 text-xs bg-obsidian/80">
-        <div class="bg-vault border border-gold/25 text-silk p-3 rounded-2xl rounded-tl-none leading-relaxed">
-          Namaste! Main Shree Alankar ki 24/7 AI Concierge hoon. Aaj ka sona-chandi bhaav, bridal sets, HUID purity ya purane sone ke exchange ke baare mein kuch bhi poochiye.
+      <div id="aiMessages" class="p-4 h-60 overflow-y-auto space-y-2.5 text-xs bg-wineDark/85">
+        <div class="bg-wineCard border border-gold/30 text-pearl p-3 rounded-2xl rounded-tl-none leading-relaxed">
+          Namaste! Main Shree Alankar ki 24/7 AI Assistant hoon. Aaj ka sona-chandi bhaav, bridal designs, HUID purity ya purane sone ke exchange ke baare mein kuch bhi poochiye!
         </div>
       </div>
 
-      <div class="px-3 py-2 bg-velvet border-t border-gold/20 flex gap-1.5 overflow-x-auto no-scrollbar">
-        <button type="button" onclick="askJewelAi('Aaj 22K gold aur silver ka rate kya hai?')" class="whitespace-nowrap text-[11px] bg-obsidian border border-gold/35 text-goldBright font-semibold px-3 py-1 rounded-full">Today's Rate?</button>
-        <button type="button" onclick="askJewelAi('Purana sona exchange hota hai kya?')" class="whitespace-nowrap text-[11px] bg-obsidian border border-gold/35 text-goldBright font-semibold px-3 py-1 rounded-full">Old Gold?</button>
-        <button type="button" onclick="askJewelAi('Showroom timing aur location?')" class="whitespace-nowrap text-[11px] bg-obsidian border border-gold/35 text-goldBright font-semibold px-3 py-1 rounded-full">Location?</button>
+      <div class="px-3 py-2 bg-wineMid border-t border-gold/25 flex gap-1.5 overflow-x-auto no-scrollbar">
+        <button type="button" onclick="askJewelAi('Aaj 22K gold aur silver ka rate kya hai?')" class="whitespace-nowrap text-[11px] bg-wineDark border border-gold/40 text-goldBright font-semibold px-3 py-1 rounded-full">Today's Rate?</button>
+        <button type="button" onclick="askJewelAi('Purana sona exchange hota hai kya?')" class="whitespace-nowrap text-[11px] bg-wineDark border border-gold/40 text-goldBright font-semibold px-3 py-1 rounded-full">Old Gold?</button>
+        <button type="button" onclick="askJewelAi('Showroom timing aur location?')" class="whitespace-nowrap text-[11px] bg-wineDark border border-gold/40 text-goldBright font-semibold px-3 py-1 rounded-full">Location?</button>
       </div>
 
-      <form id="aiForm" class="p-2.5 bg-obsidian border-t border-gold/20 flex gap-2">
+      <form id="aiForm" class="p-2.5 bg-wineDark border-t border-gold/25 flex gap-2">
         <input id="aiInput" type="text" placeholder="Ask about gold rate, bridal sets..."
-          class="flex-1 bg-velvet border border-gold/25 rounded-full px-3.5 py-2 text-xs text-white placeholder:text-muted outline-none focus:border-gold" />
-        <button type="submit" class="bg-gold text-obsidian font-extrabold text-xs px-4 py-2 rounded-full">Send</button>
+          class="flex-1 bg-wineMid border border-gold/30 rounded-full px-3.5 py-2 text-xs text-pearl placeholder:text-champagne/60 outline-none focus:border-gold" />
+        <button type="submit" class="bg-gold text-wineDark font-extrabold text-xs px-4 py-2 rounded-full">Send</button>
       </form>
     </div>
 
     <button type="button" onclick="toggleAiChat()"
-      class="ml-auto flex items-center gap-2 bg-gradient-to-r from-maroon to-obsidian border border-gold/70 text-goldBright font-bold text-xs sm:text-sm px-5 py-3.5 rounded-full shadow-[0_12px_36px_rgba(212,175,55,0.28)] hover:scale-105 transition">
+      class="ml-auto flex items-center gap-2 bg-gradient-to-r from-maroonRich to-wineDark border border-gold/75 text-goldBright font-bold text-xs sm:text-sm px-5 py-3.5 rounded-full shadow-[0_12px_36px_rgba(226,188,91,0.32)] hover:scale-105 transition">
       <span>✦</span> Ask AI Concierge
     </button>
   </div>
 
-  <!-- CINEMA ANIMATION, LIVE BULLION & CART ENGINE -->
+  <!-- COMPLETE INTERACTIVE ENGINE -->
   <script>
-    const shopPhone = "917781897778"; // Deal final hone par uncle ka real number yahan dalega
+    const shopPhone = "917781897778"; // Deal final hone par uncle ka WhatsApp number yahan dalega
 
-    // 1. Preloader Smooth Curtain Lift
-    window.addEventListener("load", () => {
-      setTimeout(() => document.getElementById("preloader").classList.add("loaded"), 1050);
-    });
-    setTimeout(() => document.getElementById("preloader").classList.add("loaded"), 2200);
+    // 1. Preloader
+    window.addEventListener("load", () => setTimeout(() => document.getElementById("preloader").classList.add("loaded"), 950));
+    setTimeout(() => document.getElementById("preloader").classList.add("loaded"), 2000);
 
-    // 2. Hero Cinema Crossfade Slideshow
+    // 2. Hero Cinema Slideshow
     const slides = document.querySelectorAll(".hero-slide");
     let currentSlide = 0;
     setInterval(() => {
       slides[currentSlide].classList.remove("active");
-      document.getElementById(`dot${currentSlide}`).className = "w-2.5 h-1 rounded-full bg-white/25 transition-all";
+      document.getElementById(`dot${currentSlide}`).className = "w-2.5 h-1 rounded-full bg-white/30 transition-all";
       currentSlide = (currentSlide + 1) % slides.length;
       slides[currentSlide].classList.add("active");
       document.getElementById(`dot${currentSlide}`).className = "w-7 h-1 rounded-full bg-gold transition-all";
-    }, 4800);
+    }, 4600);
 
-    // 3. Lightweight Floating Gold Sparkle Particles Canvas (60fps)
+    // 3. Floating Gold Sparkles Canvas
     const canvas = document.getElementById("goldDustCanvas");
     const ctx = canvas.getContext("2d");
     let particles = [];
@@ -750,38 +695,36 @@
       particles = Array.from({ length: 34 }, () => ({
         x: Math.random() * canvas.width,
         y: Math.random() * canvas.height,
-        r: Math.random() * 2 + 0.6,
+        r: Math.random() * 2.1 + 0.6,
         vx: (Math.random() - 0.5) * 0.25,
-        vy: -(Math.random() * 0.38 + 0.12),
-        a: Math.random() * 0.65 + 0.2
+        vy: -(Math.random() * 0.4 + 0.14),
+        a: Math.random() * 0.7 + 0.25
       }));
     }
     function animateDust() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       particles.forEach(p => {
-        p.x += p.vx;
-        p.y += p.vy;
+        p.x += p.vx; p.y += p.vy;
         if (p.y < -10) { p.y = canvas.height + 10; p.x = Math.random() * canvas.width; }
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(245, 225, 164, ${p.a})`;
+        ctx.fillStyle = `rgba(255, 240, 190, ${p.a})`;
         ctx.fill();
       });
       requestAnimationFrame(animateDust);
     }
-    initDust();
-    animateDust();
+    initDust(); animateDust();
     window.addEventListener("resize", initDust);
 
-    // 4. Scroll Reveal Observer
+    // 4. Scroll Reveal
     const revObs = new IntersectionObserver(entries => {
       entries.forEach(e => {
         if (e.isIntersecting) { e.target.classList.add("visible"); revObs.unobserve(e.target); }
       });
-    }, { threshold: 0.1 });
+    }, { threshold: 0.08 });
     document.querySelectorAll(".reveal").forEach(el => revObs.observe(el));
 
-    // 5. Live Bullion Rates & Auto-Price Engine
+    // 5. Live Bullion Rates & Products
     let liveRates = { gold24_10g: 79800, gold22_10g: 73200, silver_1kg: 92000 };
 
     const products = [
@@ -853,7 +796,210 @@
       }
     ];
 
-    const reelOrder = [products[0], products[2], products[3], products[4]];
+    // 6. DYNAMIC SHOWROOM REELS (Real MP4 video auto-detected + Multi-cut Story Reel fallback!)
+    const reelsData = [
+      {
+        productId: "SA-101",
+        tag: "Bridal Film • 0:12",
+        videoSrc: "clip1.mp4",
+        frames: [
+          "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=700&q=80",
+          "https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?auto=format&fit=crop&w=700&q=80",
+          "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=700&q=80"
+        ]
+      },
+      {
+        productId: "SA-103",
+        tag: "Kangan Edit • 0:10",
+        videoSrc: "clip2.mp4",
+        frames: [
+          "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=700&q=80",
+          "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=700&q=80",
+          "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=700&q=80"
+        ]
+      },
+      {
+        productId: "SA-104",
+        tag: "Ring Sparkle • 0:09",
+        videoSrc: "clip3.mp4",
+        frames: [
+          "https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=700&q=80",
+          "https://images.unsplash.com/photo-1617038220319-276d3cfab60908?auto=format&fit=crop&w=700&q=80",
+          "https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?auto=format&fit=crop&w=700&q=80"
+        ]
+      },
+      {
+        productId: "SA-105",
+        tag: "Festive Look • 0:11",
+        videoSrc: "clip4.mp4",
+        frames: [
+          "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=700&q=80",
+          "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=700&q=80",
+          "https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=700&q=80"
+        ]
+      }
+    ];
+
+    const reelVideoReady = [false, false, false, false];
+    const reelActiveFrame = [0, 0, 0, 0];
+
+    function renderReels() {
+      const grid = document.getElementById("reelsGrid");
+      grid.innerHTML = reelsData.map((r, idx) => {
+        const p = products.find(x => x.id === r.productId);
+        return `
+          <div onclick="openReel(${idx})" class="group relative aspect-[9/15] rounded-[24px] overflow-hidden border border-gold/40 bg-wineDark cursor-pointer shadow-2xl">
+            <!-- Real Video Layer (Automatically appears if clip1.mp4..clip4.mp4 is uploaded!) -->
+            <video id="reelVid-${idx}" src="${r.videoSrc}" autoplay muted loop playsinline
+              oncanplay="this.classList.remove('opacity-0'); reelVideoReady[${idx}] = true;"
+              onerror="this.remove();"
+              class="opacity-0 transition-opacity duration-500 absolute inset-0 w-full h-full object-cover z-10"></video>
+
+            <!-- Multi-Shot Story Cut Fallback Layer -->
+            ${r.frames.map((src, fIdx) => `
+              <img id="reelImg-${idx}-${fIdx}" src="${src}" alt="${p.name}"
+                class="reel-frame ${fIdx === 0 ? 'active' : ''}" />
+            `).join("")}
+
+            <div class="absolute inset-0 z-20 bg-gradient-to-t from-wineDark via-wineDark/20 to-wineDark/55 pointer-events-none"></div>
+
+            <!-- Story Multi-Bar Indicator -->
+            <div class="absolute top-2.5 inset-x-3 z-30 flex gap-1">
+              ${r.frames.map((_, fIdx) => `
+                <div class="h-[2.5px] flex-1 bg-white/25 rounded-full overflow-hidden">
+                  <div id="reelBar-${idx}-${fIdx}" class="h-full bg-goldBright ${fIdx === 0 ? 'reel-progress-fill running' : 'reel-progress-fill'}"></div>
+                </div>
+              `).join("")}
+            </div>
+
+            <div class="absolute top-6 inset-x-3 z-30 flex items-center justify-between">
+              <span class="bg-wineDark/75 backdrop-blur-md border border-gold/45 text-goldBright text-[9px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse"></span> ${r.tag}
+              </span>
+              <span class="w-8 h-8 rounded-full bg-gold text-wineDark flex items-center justify-center text-xs font-extrabold group-hover:scale-110 transition">▶</span>
+            </div>
+
+            <div class="absolute bottom-3.5 inset-x-3.5 z-30">
+              <p class="text-[10px] font-bold uppercase tracking-wider text-goldBright">${p.purity} • ${p.weightGrams}g</p>
+              <p class="font-serif text-lg sm:text-xl font-bold text-pearl leading-tight mt-0.5">${p.name}</p>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // Cycle Multi-Shot Story Cuts smoothly every 3.2s
+    function advanceReelCards() {
+      reelsData.forEach((r, idx) => {
+        if (reelVideoReady[idx]) return; // Real MP4 is playing, no need to cycle images
+        const prev = reelActiveFrame[idx];
+        const next = (prev + 1) % r.frames.length;
+        reelActiveFrame[idx] = next;
+
+        r.frames.forEach((_, fIdx) => {
+          const img = document.getElementById(`reelImg-${idx}-${fIdx}`);
+          const bar = document.getElementById(`reelBar-${idx}-${fIdx}`);
+          if (!img || !bar) return;
+          img.classList.toggle("active", fIdx === next);
+          bar.className = "h-full bg-goldBright reel-progress-fill";
+          if (fIdx < next) bar.classList.add("done");
+          if (fIdx === next) { void bar.offsetWidth; bar.classList.add("running"); }
+        });
+      });
+    }
+    renderReels();
+    setInterval(advanceReelCards, 3200);
+
+    // Fullscreen Interactive Reel Modal
+    let currentModalReel = 0;
+    let currentModalFrame = 0;
+    let modalTimer = null;
+    let modalPaused = false;
+
+    function openReel(idx) {
+      currentModalReel = idx;
+      currentModalFrame = 0;
+      modalPaused = false;
+      document.getElementById("modalPauseBtn").textContent = "❚❚";
+      document.getElementById("reelModal").classList.remove("hidden");
+      loadModalReel();
+    }
+
+    function loadModalReel() {
+      clearInterval(modalTimer);
+      const r = reelsData[currentModalReel];
+      const p = products.find(x => x.id === r.productId);
+      const c = calcPrice(p);
+
+      document.getElementById("modalClipTag").textContent = r.tag;
+      document.getElementById("reelModalMeta").textContent = `${p.id} • ${p.purity} • ${p.weightGrams}g`;
+      document.getElementById("reelModalTitle").textContent = p.name;
+      document.getElementById("reelModalPrice").textContent = `${fmtINR(c.total)} (Live Rate)`;
+      document.getElementById("reelOrderBtn").onclick = () => orderSingle(p.id);
+
+      const mVid = document.getElementById("modalVideo");
+      const mImg = document.getElementById("modalImg");
+
+      if (reelVideoReady[currentModalReel]) {
+        mVid.src = r.videoSrc;
+        mVid.classList.remove("hidden");
+        mVid.play().catch(() => {});
+        document.getElementById("modalBars").innerHTML = `<div class="h-1 flex-1 bg-goldBright rounded-full"></div>`;
+      } else {
+        mVid.classList.add("hidden");
+        mVid.pause();
+        renderModalFrame();
+        modalTimer = setInterval(() => {
+          if (modalPaused) return;
+          currentModalFrame++;
+          if (currentModalFrame >= r.frames.length) {
+            nextReel();
+          } else {
+            renderModalFrame();
+          }
+        }, 3000);
+      }
+    }
+
+    function renderModalFrame() {
+      const r = reelsData[currentModalReel];
+      const mImg = document.getElementById("modalImg");
+      mImg.style.transform = "scale(1.06)";
+      mImg.src = r.frames[currentModalFrame];
+      setTimeout(() => { mImg.style.transform = "scale(1.0)"; }, 60);
+
+      document.getElementById("modalBars").innerHTML = r.frames.map((_, i) => `
+        <div class="h-1 flex-1 bg-white/30 rounded-full overflow-hidden">
+          <div class="h-full bg-goldBright ${i <= currentModalFrame ? 'w-full' : 'w-0'} transition-all duration-500"></div>
+        </div>
+      `).join("");
+    }
+
+    function nextReel() {
+      currentModalReel = (currentModalReel + 1) % reelsData.length;
+      currentModalFrame = 0;
+      loadModalReel();
+    }
+    function prevReel() {
+      currentModalReel = (currentModalReel - 1 + reelsData.length) % reelsData.length;
+      currentModalFrame = 0;
+      loadModalReel();
+    }
+    function toggleModalPause() {
+      modalPaused = !modalPaused;
+      document.getElementById("modalPauseBtn").textContent = modalPaused ? "▶" : "❚❚";
+      const mVid = document.getElementById("modalVideo");
+      if (!mVid.classList.contains("hidden")) {
+        modalPaused ? mVid.pause() : mVid.play().catch(() => {});
+      }
+    }
+    function closeReel() {
+      clearInterval(modalTimer);
+      document.getElementById("modalVideo").pause();
+      document.getElementById("reelModal").classList.add("hidden");
+    }
+
+    // 7. Auto-Pricing & Vault Rendering
     let activeCategory = "all";
     let bag = [];
 
@@ -874,22 +1020,22 @@
         return `
           <div class="vault-card rounded-[26px] flex flex-col justify-between group">
             <div>
-              <div class="relative h-64 overflow-hidden bg-obsidian">
+              <div class="relative h-60 overflow-hidden bg-wineDark">
                 <img src="${p.img}" alt="${p.name}" loading="lazy"
                   class="w-full h-full object-cover group-hover:scale-110 transition duration-700" />
-                <div class="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-transparent to-transparent"></div>
-                <span class="absolute top-3.5 left-3.5 bg-obsidian/80 backdrop-blur-md border border-gold/40 text-goldBright text-[10px] font-bold px-3 py-1 rounded-full">${p.purity}</span>
-                <span class="absolute top-3.5 right-3.5 bg-gold text-obsidian text-[10px] font-extrabold px-2.5 py-1 rounded-full">${p.weightGrams} g</span>
+                <div class="absolute inset-0 bg-gradient-to-t from-wineDark/85 via-transparent to-transparent"></div>
+                <span class="absolute top-3.5 left-3.5 bg-wineDark/85 backdrop-blur-md border border-gold/50 text-goldBright text-[10px] font-bold px-3 py-1 rounded-full">${p.purity}</span>
+                <span class="absolute top-3.5 right-3.5 bg-gold text-wineDark text-[10px] font-extrabold px-2.5 py-1 rounded-full">${p.weightGrams} g</span>
               </div>
 
-              <div class="p-6">
-                <p class="text-[10px] font-bold uppercase tracking-[0.24em] text-gold">${p.id}</p>
-                <h3 class="font-serif font-semibold text-2xl text-silk mt-1 leading-snug">${p.name}</h3>
-                <p class="text-xs text-muted mt-1.5 leading-relaxed">${p.desc}</p>
+              <div class="p-5 sm:p-6">
+                <p class="text-[10px] font-bold uppercase tracking-[0.22em] text-gold">${p.id}</p>
+                <h3 class="font-serif font-bold text-2xl text-pearl mt-1 leading-snug">${p.name}</h3>
+                <p class="text-xs text-champagne mt-1.5 leading-relaxed">${p.desc}</p>
 
-                <div class="mt-5 pt-4 border-t border-gold/15 flex items-end justify-between">
+                <div class="mt-4 pt-4 border-t border-gold/20 flex items-end justify-between">
                   <div class="${flash ? 'price-flash px-1.5 -mx-1.5' : ''}">
-                    <p class="text-[10px] uppercase tracking-wider text-muted">Est. Live Price</p>
+                    <p class="text-[10px] uppercase tracking-wider text-champagne">Est. Live Price</p>
                     <p class="font-serif font-bold text-3xl gold-foil">${fmtINR(c.total)}</p>
                   </div>
                   <button type="button" onclick="showBreakup('${p.id}')" class="text-[11px] font-bold text-goldBright hover:text-white underline underline-offset-4">
@@ -899,13 +1045,13 @@
               </div>
             </div>
 
-            <div class="px-6 pb-6 grid grid-cols-2 gap-2.5">
+            <div class="px-5 sm:px-6 pb-5 sm:pb-6 grid grid-cols-2 gap-2.5">
               <button type="button" onclick="addToBag('${p.id}')"
-                class="border border-gold/40 hover:border-gold text-goldBright font-bold text-xs py-3 rounded-full transition">
+                class="border border-gold/50 hover:border-gold text-goldBright font-bold text-xs py-3 rounded-full transition">
                 + Add to Bag
               </button>
               <button type="button" onclick="orderSingle('${p.id}')"
-                class="bg-gold hover:bg-goldBright text-obsidian font-extrabold text-xs py-3 rounded-full transition">
+                class="bg-gold hover:bg-goldBright text-wineDark font-extrabold text-xs py-3 rounded-full transition">
                 Order Now →
               </button>
             </div>
@@ -917,26 +1063,13 @@
     function filterProducts(cat, btn) {
       activeCategory = cat;
       document.querySelectorAll(".cat-btn").forEach(b => {
-        b.className = "cat-btn bg-vault border border-gold/30 text-goldBright hover:border-gold text-xs font-semibold uppercase tracking-wider px-5 py-2.5 rounded-full transition";
+        b.className = "cat-btn bg-wineCard border border-gold/35 text-goldBright hover:border-gold text-xs font-bold uppercase tracking-wider px-5 py-2.5 rounded-full transition";
       });
-      btn.className = "cat-btn bg-gold text-obsidian text-xs font-extrabold uppercase tracking-wider px-5 py-2.5 rounded-full transition";
+      btn.className = "cat-btn bg-gold text-wineDark text-xs font-extrabold uppercase tracking-wider px-5 py-2.5 rounded-full transition";
       renderProducts(false);
     }
 
-    // Reel Lightbox Controls
-    function openReel(idx) {
-      const p = reelOrder[idx];
-      const c = calcPrice(p);
-      document.getElementById("reelModalImg").src = p.img;
-      document.getElementById("reelModalMeta").textContent = `${p.id} • ${p.purity} • ${p.weightGrams}g`;
-      document.getElementById("reelModalTitle").textContent = p.name;
-      document.getElementById("reelModalPrice").textContent = `${fmtINR(c.total)} (Live Rate)`;
-      document.getElementById("reelOrderBtn").onclick = () => orderSingle(p.id);
-      document.getElementById("reelModal").classList.remove("hidden");
-    }
-    function closeReel() { document.getElementById("reelModal").classList.add("hidden"); }
-
-    // Live Owner Rate Modal + Gold Toast
+    // Live Owner Rate Modal
     function openRateModal() { document.getElementById("rateModal").classList.remove("hidden"); }
     function closeRateModal() { document.getElementById("rateModal").classList.add("hidden"); }
 
@@ -949,7 +1082,7 @@
       document.getElementById("topRate24").textContent = fmtINR(liveRates.gold24_10g);
       document.getElementById("topRate22").textContent = fmtINR(liveRates.gold22_10g);
       document.getElementById("topRateSilver").textContent = fmtINR(liveRates.silver_1kg);
-      document.getElementById("heroRate22").innerHTML = `${fmtINR(liveRates.gold22_10g)} <span class="text-xs font-sans font-normal text-muted">/ 10g</span>`;
+      document.getElementById("heroRate22").innerHTML = `${fmtINR(liveRates.gold22_10g)} <span class="text-xs font-sans font-medium text-champagne">/ 10g</span>`;
 
       closeRateModal();
       renderProducts(true);
@@ -968,10 +1101,10 @@
       document.getElementById("bkCode").textContent = `${p.id} • ${p.purity} • ${p.weightGrams}g`;
       document.getElementById("bkName").textContent = p.name;
       document.getElementById("bkDetails").innerHTML = `
-        <div class="flex justify-between"><span class="text-muted">Metal (${p.weightGrams}g × ${fmtINR(c.rpg)}/g)</span><span class="text-silk font-semibold">${fmtINR(c.metalVal)}</span></div>
-        <div class="flex justify-between"><span class="text-muted">Artisan Making (${p.makingPct}%)</span><span class="text-silk font-semibold">${fmtINR(c.making)}</span></div>
-        <div class="flex justify-between"><span class="text-muted">GST (3%)</span><span class="text-silk font-semibold">${fmtINR(c.gst)}</span></div>
-        <div class="pt-3 border-t border-gold/25 flex justify-between text-base font-bold text-goldBright"><span>Estimated Total</span><span>${fmtINR(c.total)}</span></div>
+        <div class="flex justify-between"><span class="text-champagne">Metal (${p.weightGrams}g × ${fmtINR(c.rpg)}/g)</span><span class="text-pearl font-bold">${fmtINR(c.metalVal)}</span></div>
+        <div class="flex justify-between"><span class="text-champagne">Making Charges (${p.makingPct}%)</span><span class="text-pearl font-bold">${fmtINR(c.making)}</span></div>
+        <div class="flex justify-between"><span class="text-champagne">GST (3%)</span><span class="text-pearl font-bold">${fmtINR(c.gst)}</span></div>
+        <div class="pt-3 border-t border-gold/30 flex justify-between text-base font-bold text-goldBright"><span>Estimated Total</span><span>${fmtINR(c.total)}</span></div>
       `;
       document.getElementById("bkOrderBtn").onclick = () => orderSingle(p.id);
       document.getElementById("breakupModal").classList.remove("hidden");
@@ -1000,7 +1133,7 @@
       document.getElementById("mobileBagCount").textContent = bag.length;
       const box = document.getElementById("bagItems");
       if (!bag.length) {
-        box.innerHTML = `<p class="text-xs text-muted text-center py-12">Your Royal Bag is empty. Add any ornament to lock today's live bullion rate.</p>`;
+        box.innerHTML = `<p class="text-xs text-champagne text-center py-12">Your bag is empty. Add any design to lock today's live gold rate.</p>`;
         document.getElementById("bagTotal").textContent = "₹0";
         return;
       }
@@ -1009,13 +1142,13 @@
         const c = calcPrice(p);
         total += c.total;
         return `
-          <div class="bg-obsidian border border-gold/25 rounded-2xl p-3.5 flex items-center justify-between gap-3">
+          <div class="bg-wineDark border border-gold/30 rounded-2xl p-3.5 flex items-center justify-between gap-3">
             <div>
               <p class="text-[10px] font-bold text-gold">${p.id} • ${p.weightGrams}g • ${p.purity}</p>
-              <p class="font-serif font-bold text-lg text-silk">${p.name}</p>
+              <p class="font-serif font-bold text-lg text-pearl">${p.name}</p>
               <p class="text-xs font-bold text-goldBright mt-0.5">${fmtINR(c.total)}</p>
             </div>
-            <button type="button" onclick="removeFromBag('${p.id}')" class="text-[11px] text-rose-400 font-bold px-2.5 py-1 rounded-full bg-rose-500/10">Remove</button>
+            <button type="button" onclick="removeFromBag('${p.id}')" class="text-[11px] text-rose-300 font-bold px-2.5 py-1 rounded-full bg-rose-500/20">Remove</button>
           </div>
         `;
       }).join("");
@@ -1047,7 +1180,7 @@
       window.open(`https://wa.me/${shopPhone}?text=${encodeURIComponent(msg)}`, "_blank");
     }
 
-    // 6. Live-Rate-Synced Showroom AI Concierge
+    // 8. Live-Rate AI Concierge
     function toggleAiChat() {
       const box = document.getElementById("jewelAiBox");
       const closed = box.classList.contains("chat-closed");
@@ -1058,8 +1191,8 @@
       const box = document.getElementById("aiMessages");
       const div = document.createElement("div");
       div.className = isUser
-        ? "bg-gold text-obsidian font-semibold p-3 rounded-2xl rounded-tr-none ml-8 leading-relaxed"
-        : "bg-vault border border-gold/25 text-silk p-3 rounded-2xl rounded-tl-none mr-5 leading-relaxed";
+        ? "bg-gold text-wineDark font-bold p-3 rounded-2xl rounded-tr-none ml-8 leading-relaxed"
+        : "bg-wineCard border border-gold/30 text-pearl p-3 rounded-2xl rounded-tl-none mr-5 leading-relaxed";
       div.textContent = text;
       box.appendChild(div);
       box.scrollTop = box.scrollHeight;
@@ -1069,15 +1202,15 @@
       if (!q) return;
       appendAiMsg(q, true);
       const l = q.toLowerCase();
-      let reply = `Aaj ka live bullion rate: 24K Gold ${fmtINR(liveRates.gold24_10g)}/10g, 22K HUID Gold ${fmtINR(liveRates.gold22_10g)}/10g aur Silver ${fmtINR(liveRates.silver_1kg)}/kg hai. Kisi bhi design par "Order Now" dabakar aap seedha WhatsApp par rate lock kar sakte hain.`;
+      let reply = `Aaj ka live rate: 24K Gold ${fmtINR(liveRates.gold24_10g)}/10g, 22K HUID Gold ${fmtINR(liveRates.gold22_10g)}/10g aur Silver ${fmtINR(liveRates.silver_1kg)}/kg hai. Kisi bhi design par "Order Now" dabakar aap seedha WhatsApp par book kar sakte hain.`;
       if (l.includes("exchange") || l.includes("purana") || l.includes("old")) {
-        reply = "Ji haan! Hum 100% transparent German Karatmeter testing ke saath zero-deduction old gold exchange dete hain.";
+        reply = "Ji haan! Hum 100% transparent Karatmeter testing ke saath purane sone ka poora exchange value dete hain.";
       } else if (l.includes("location") || l.includes("address") || l.includes("time") || l.includes("kab")) {
         reply = "Hamara showroom Main Road, Meena Bazar, Motihari mein hai (Tue–Sun: 10:30 AM – 8:30 PM, Mon Closed). Neeche Google Map par tap karke direct directions le sakte hain.";
       } else if (l.includes("bridal") || l.includes("haar") || l.includes("wedding")) {
-        reply = `Hamare paas 22K HUID Bridal Haar, Choker aur Kangan sets available hain. Aaj ke ${fmtINR(liveRates.gold22_10g)}/10g rate ke hisaab se live prices Royal Vault mein dekh sakte hain, ya live video call book kar lein.`;
+        reply = `Hamare paas 22K HUID Bridal Haar, Choker aur Kangan sets available hain. Aaj ke ${fmtINR(liveRates.gold22_10g)}/10g rate ke hisaab se live prices upar catalogue mein dekh sakte hain!`;
       }
-      setTimeout(() => appendAiMsg(reply, false), 320);
+      setTimeout(() => appendAiMsg(reply, false), 300);
     }
     document.getElementById("aiForm").addEventListener("submit", function (e) {
       e.preventDefault();
